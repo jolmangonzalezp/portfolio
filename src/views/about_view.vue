@@ -8,9 +8,9 @@ defineOptions({ inheritAttrs: false })
     <section class="lead">
       <p>Convierto ideas complejas en sistemas que funcionan y escalan.</p>
       <p>
-        Soy desarrollador backend con base en Java y foco en diseño de sistemas y arquitectura.
-        Trabajo con Clean Architecture y DDD, y me gusta decidir con criterio: comparo alternativas,
-        documento las decisiones y avanzo por etapas.
+        Soy desarrollador full stack: llevo un producto desde el modelo de datos hasta la pantalla.
+        Construyo el backend con Java y Spring o PHP y Laravel, y la interfaz con Vue y TypeScript.
+        Mi fuerte es el diseño de sistemas y la arquitectura, con Clean Architecture y DDD.
       </p>
     </section>
     <section class="how-work">

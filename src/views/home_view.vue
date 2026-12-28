@@ -17,16 +17,15 @@ defineProps<{ contents: Content[] }>()
     <section class="hero">
       <div class="title">
         <h1>Jolman González</h1>
-        <h3>Backend Developer</h3>
+        <h3>Full Stack Developer</h3>
       </div>
       <img src="@/assets/pics/me.webp" alt="Jolman Gonzalez" />
     </section>
     <section class="summary">
       <p>
-        Convierto ideas complejas en sistemas que funcionan y escalan. Soy desarrollador backend con
-        base en Java y foco en diseño de sistemas y arquitectura. Trabajo con Clean Architecture y
-        DDD, y me gusta decidir con criterio: comparo alternativas, documento las decisiones y avanzo
-        por etapas.
+        Convierto ideas complejas en sistemas que funcionan y escalan. Soy desarrollador full stack:
+        construyo el backend con Java y Spring o PHP y Laravel, y la interfaz con Vue y TypeScript. Mi
+        fuerte es el diseño de sistemas y la arquitectura, con Clean Architecture y DDD.
       </p>
     </section>
     <section class="links">
