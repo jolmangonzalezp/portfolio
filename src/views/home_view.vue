@@ -1,0 +1,165 @@
+<script setup lang="ts">
+import type { Content } from '@/types/views.type'
+
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import {
+  faWhatsapp,
+  faGithub,
+  faTelegramPlane,
+  faLinkedin,
+} from '@fortawesome/free-brands-svg-icons'
+
+defineProps<{ contents: Content[] }>()
+</script>
+
+<template>
+  <div class="view">
+    <section class="hero">
+      <div class="title">
+        <h1>Jolman González</h1>
+        <h3>Backend Developer</h3>
+      </div>
+      <img src="@/assets/pics/me.webp" alt="Jolman Gonzalez" />
+    </section>
+    <section class="summary">
+      <p>
+        Convierto ideas complejas en sistemas que funcionan y escalan. Soy desarrollador backend con
+        base en Java y foco en diseño de sistemas y arquitectura. Trabajo con Clean Architecture y
+        DDD, y me gusta decidir con criterio: comparo alternativas, documento las decisiones y avanzo
+        por etapas.
+      </p>
+    </section>
+    <section class="links">
+      <a href="https://wa.me/573053305366" aria-label="WhatsApp">
+        <FontAwesomeIcon :icon="faWhatsapp" />
+      </a>
+      <a href="https://github.com/jolmangonzalezp" aria-label="GitHub">
+        <FontAwesomeIcon :icon="faGithub" />
+      </a>
+      <a href="https://t.me/jolmangonzalez" aria-label="Telegram">
+        <FontAwesomeIcon :icon="faTelegramPlane" />
+      </a>
+      <a href="https://www.linkedin.com/in/jolman-gonzalez/" aria-label="LinkedIn">
+        <FontAwesomeIcon :icon="faLinkedin" />
+      </a>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.view {
+  width: 100%;
+  min-height: 0;
+  padding: 0.5rem 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.view::-webkit-scrollbar {
+  display: none;
+}
+
+.hero {
+  width: 90%;
+  height: auto;
+  margin: 0 auto;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero .title {
+  min-width: 0;
+}
+
+.hero .title h1 {
+  font-family: var(--ff-brand);
+  font-size: 50px;
+}
+
+.hero .title h3 {
+  font-size: 25px;
+}
+
+.hero img {
+  width: clamp(7rem, 22vmin, 11rem);
+  border-radius: 50%;
+  box-shadow: 0 0 1rem 1rem var(--blue-3);
+  flex-shrink: 0;
+}
+
+.summary {
+  width: 95%;
+  height: auto;
+  margin: 1.5rem auto 0;
+  padding: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.summary p {
+  font-size: 1.2rem;
+}
+
+.links {
+  width: 95%;
+  margin: 1rem auto 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.links a {
+  width: 4rem;
+  height: 4rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.links a:hover {
+  background: var(--blue-1);
+  border-radius: 50%;
+}
+
+.links a svg {
+  width: 3rem;
+  height: 3rem;
+  font-size: 2.5rem;
+  color: var(--blue-1);
+}
+
+.links a:hover svg {
+  color: var(--blue-4);
+  border-radius: 50%;
+}
+
+@media (max-width: 480px) {
+  .hero {
+    flex-direction: column-reverse;
+    gap: 1.5rem;
+    text-align: center;
+  }
+
+  .hero .title h1 {
+    font-size: 2.2rem;
+  }
+
+  .hero .title h3 {
+    font-size: 1.2rem;
+  }
+
+  .summary {
+    margin-top: 0;
+  }
+
+  .summary p {
+    font-size: 1rem;
+  }
+}
+</style>

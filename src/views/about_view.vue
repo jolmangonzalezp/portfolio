@@ -1,0 +1,69 @@
+<script setup lang="ts">
+defineOptions({ inheritAttrs: false })
+</script>
+
+<template>
+  <div class="view">
+    <h1>Acerca de mí</h1>
+    <section class="lead">
+      <p>Convierto ideas complejas en sistemas que funcionan y escalan.</p>
+      <p>
+        Soy desarrollador backend con base en Java y foco en diseño de sistemas y arquitectura.
+        Trabajo con Clean Architecture y DDD, y me gusta decidir con criterio: comparo alternativas,
+        documento las decisiones y avanzo por etapas.
+      </p>
+    </section>
+    <section class="how-work">
+      <h2>Cómo trabajo</h2>
+      <ul>
+        <li>Comparo alternativas y dejo las decisiones documentadas</li>
+        <li>Avanzo por etapas, con pruebas en cada una</li>
+        <li>Diseño primero, código después</li>
+      </ul>
+    </section>
+    <section class="current">
+      <h2>Ahora mismo</h2>
+      <ul>
+        <li>Atrios PMS, un sistema de gestión de propiedades hoteleras multitenant</li>
+        <li>Persofin, una app de finanzas personales</li>
+        <li>Aprendiendo Rust</li>
+      </ul>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.view {
+  width: 100%;
+  min-height: 0;
+  padding: 0.5rem 0;
+  overflow-x: hidden;
+  overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.view::-webkit-scrollbar {
+  display: none;
+}
+
+h1 {
+  text-align: center;
+}
+
+ul li {
+  list-style: inside;
+}
+
+.lead,
+.how-work,
+.current {
+  width: 90%;
+  max-width: 70ch;
+  margin: 1rem auto 0;
+}
+
+.lead p + p {
+  margin-top: 0.6rem;
+}
+</style>
