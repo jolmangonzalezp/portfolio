@@ -23,7 +23,7 @@ const { t } = useLocale()
     <section class="hero">
       <div class="title">
         <h1>Jolman González</h1>
-        <h3>Full Stack Developer</h3>
+        <p class="role">Full Stack Developer</p>
       </div>
       <img src="@/assets/pics/me.webp" alt="Jolman Gonzalez" />
     </section>
@@ -117,8 +117,11 @@ const { t } = useLocale()
   font-size: 50px;
 }
 
-.hero .title h3 {
+.hero .title .role {
   font-size: 25px;
+  font-weight: bold;
+  text-align: inherit;
+  color: var(--blue-1);
 }
 
 .hero img {
@@ -237,7 +240,7 @@ const { t } = useLocale()
     font-size: 2.2rem;
   }
 
-  .hero .title h3 {
+  .hero .title .role {
     font-size: 1.2rem;
   }
 

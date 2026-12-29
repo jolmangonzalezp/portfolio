@@ -1,0 +1,17 @@
+# Jolman González
+
+> Full stack developer focused on backend and architecture: Clean Architecture and DDD, Java and Spring or Laravel, Vue and TypeScript.
+
+This portfolio is a single-page application in Spanish and English. All sections live at the root URL and are opened from the navigation bar: Home, About, Projects, Skills and Contact.
+
+## Projects
+
+- LoanManager: loan management system, built with Laravel, MariaDB and Vue.
+- Atrio PMS (in development): multi-tenant hotel management system, with Java, Spring and PostgreSQL.
+- Persofin (in design): local-first personal finance with double-entry accounting, in Rust.
+
+## Links
+
+- [Portfolio](https://portfolio.jolmangonzalez5.workers.dev/)
+- [GitHub](https://github.com/jolmangonzalezp)
+- [LinkedIn](https://www.linkedin.com/in/jolman-gonzalez/)
