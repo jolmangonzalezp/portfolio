@@ -85,3 +85,42 @@ export const persofinCase: ArchCase = {
     },
   ],
 }
+
+export const loanManagerCase: ArchCase = {
+  summary:
+    'Monolito modular en Laravel con DDD y arquitectura hexagonal: cada contexto separa dominio, aplicación, infraestructura y presentación.',
+  flowTitle: 'Recorrido de un pago',
+  flow: [
+    { title: 'Controlador', text: 'Valida los datos y los convierte en un comando.' },
+    { title: 'Caso de uso', text: 'Crea el pago y pide aplicarlo al préstamo.' },
+    {
+      title: 'Puerto hacia préstamos',
+      text: 'Pagos solo conoce una interfaz; un adaptador la conecta con el contexto de préstamos.',
+    },
+    {
+      title: 'Agregado Préstamo',
+      text: 'Reparte el monto entre interés y capital, y decide si el préstamo queda pagado.',
+    },
+    { title: 'Persistencia', text: 'Un mapper traduce el agregado a Eloquent y MariaDB.' },
+  ],
+  contextsTitle: '6 contextos delimitados y un núcleo compartido',
+  contexts: ['Customer', 'Loan', 'Payment', 'Route', 'Report', 'User', 'Shared Kernel'],
+  decisions: [
+    {
+      title: 'El reparto del pago vive en el agregado',
+      text: 'La regla de cubrir primero el interés y después el capital está en el préstamo, no en el controlador ni en la base de datos.',
+    },
+    {
+      title: 'Préstamo inmutable',
+      text: 'Cada operación devuelve un préstamo nuevo en lugar de modificar el actual, así que no quedan estados a medio cambiar en memoria.',
+    },
+    {
+      title: 'Dinero en enteros',
+      text: 'Los montos son un objeto de valor que solo admite enteros, y así se guardan en la base.',
+    },
+    {
+      title: 'Mora automática',
+      text: 'Una tarea diaria marca los préstamos vencidos y suma el interés pendiente a la deuda.',
+    },
+  ],
+}

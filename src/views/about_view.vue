@@ -18,7 +18,7 @@ defineOptions({ inheritAttrs: false })
       <h2>Cómo trabajo</h2>
       <ul>
         <li>Comparo alternativas y dejo las decisiones documentadas</li>
-        <li>Avanzo por etapas, con pruebas en cada una</li>
+        <li>Avanzo por etapas en lugar de construir todo de una vez</li>
         <li>Diseño primero, código después</li>
       </ul>
     </section>

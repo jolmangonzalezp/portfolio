@@ -270,6 +270,13 @@ function disableLeaving(el: Element) {
   }
 }
 
+/* En móviles la barra va arriba, justo bajo la cabecera */
+@media (max-width: 640px) {
+  .menu {
+    order: -1;
+  }
+}
+
 /* Pantallas de unos 450px: vértices más pequeños para dar espacio al contenido */
 @media (max-width: 480px) {
   .node {

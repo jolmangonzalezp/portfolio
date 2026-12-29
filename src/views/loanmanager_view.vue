@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import ProjectDetail from '@/components/project_detail_component.vue'
-import type { ProjectImage, ProjectLink, StackItem } from '@/types/project.type'
+import { loanManagerCase } from '@/data/architectureCases'
+import type { ProjectImage, StackItem } from '@/types/project.type'
 
 import LoanManagerDashboard from '@/assets/pics/loanmanager/01.webp'
 import LoanManagerCustomers from '@/assets/pics/loanmanager/02.webp'
@@ -30,13 +31,9 @@ const images: ProjectImage[] = [
 ]
 
 const description = [
-  'LoanManager automatiza el ciclo de vida de una cartera de préstamos: al originar calcula el interés futuro y programa la devolución del capital, vigila los vencimientos para identificar las cuentas en mora y cierra un préstamo solo cuando el saldo es exactamente cero.',
-  'Cada pago se distribuye con una regla fija: primero cubre el interés acumulado y solo lo que sobra reduce el capital. Al bajar el capital, el interés del siguiente periodo se recalcula sobre el nuevo saldo.',
-  'Los montos se manejan con estructuras de datos pensadas para dinero, sin errores de redondeo. El sistema está dividido en contextos delimitados (clientes, préstamos, pagos y seguridad), con permisos por usuario y soporte para varias rutas geográficas.',
-]
-
-const links: ProjectLink[] = [
-  { label: 'Ver código', href: 'https://github.com/jolmangonzalezp/LoanManager' },
+  'LoanManager automatiza el ciclo de vida de una cartera de préstamos: al originar calcula el primer interés y la fecha del próximo pago, vigila los vencimientos para identificar las cuentas en mora y cierra un préstamo solo cuando el saldo es exactamente cero.',
+  'Cada pago se distribuye con una regla fija: primero cubre el interés y solo lo que sobra reduce el capital. Al bajar el capital, el interés del siguiente periodo se recalcula sobre el nuevo saldo.',
+  'Los montos se manejan y se guardan como enteros, sin decimales. El sistema está dividido en contextos delimitados (clientes, préstamos, pagos, rutas, reportes y usuarios) y agrupa a los clientes en rutas geográficas de cobro.',
 ]
 
 const stack: StackItem[] = [
@@ -50,10 +47,10 @@ const stack: StackItem[] = [
 <template>
   <ProjectDetail
     name="LoanManager"
-    :links="links"
     zoomable
     :images="images"
     :description="description"
     :stack="stack"
+    :arch-case="loanManagerCase"
   />
 </template>

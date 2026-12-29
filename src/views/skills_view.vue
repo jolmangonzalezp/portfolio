@@ -84,7 +84,7 @@ const skillGroups: SkillGroup[] = [
       },
       {
         title: 'Precisión en dinero',
-        text: 'Aritmética decimal o de punto fijo en todos los sistemas, nunca flotantes.',
+        text: 'Montos en enteros, decimales exactos o punto fijo, nunca en flotantes.',
       },
     ],
   },
@@ -106,6 +106,7 @@ const skillGroups: SkillGroup[] = [
 const cases: { view: View; label: string }[] = [
   { view: 'atrios', label: 'Ver caso Atrio PMS' },
   { view: 'persofin', label: 'Ver caso Persofin' },
+  { view: 'loanmanager', label: 'Ver caso LoanManager' },
 ]
 
 interface Tech {
