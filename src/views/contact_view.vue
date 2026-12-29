@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { vScrollFade } from '@/directives/scrollFade'
+import { onBeforeUnmount, ref } from 'vue'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import { faGithub, faLinkedinIn, faWhatsapp } from '@fortawesome/free-brands-svg-icons'
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons'
+import { faCheck, faCopy, faEnvelope } from '@fortawesome/free-solid-svg-icons'
 
 defineOptions({ inheritAttrs: false })
 
@@ -12,6 +14,7 @@ interface Channel {
   href: string
   icon: IconDefinition
   external: boolean
+  copy?: string
 }
 
 const available = true
@@ -23,6 +26,7 @@ const channels: Channel[] = [
     href: 'mailto:jolmangonzalez5@gmail.com',
     icon: faEnvelope,
     external: false,
+    copy: 'jolmangonzalez5@gmail.com',
   },
   {
     name: 'GitHub',
@@ -46,10 +50,26 @@ const channels: Channel[] = [
     external: true,
   },
 ]
+
+const copyStatus = ref<'idle' | 'copied' | 'failed'>('idle')
+let copyTimer: ReturnType<typeof setTimeout> | undefined
+
+async function copyText(text: string) {
+  try {
+    await navigator.clipboard.writeText(text)
+    copyStatus.value = 'copied'
+  } catch {
+    copyStatus.value = 'failed'
+  }
+  clearTimeout(copyTimer)
+  copyTimer = setTimeout(() => (copyStatus.value = 'idle'), 2500)
+}
+
+onBeforeUnmount(() => clearTimeout(copyTimer))
 </script>
 
 <template>
-  <div class="view">
+  <div v-scroll-fade class="view">
     <h1>Contacto</h1>
     <p class="lead">¿Tienes un proyecto o una oportunidad? Escríbeme.</p>
 
@@ -65,8 +85,23 @@ const channels: Channel[] = [
           <span class="name">{{ c.name }}</span>
           <span class="detail">{{ c.detail }}</span>
         </a>
+        <button
+          v-if="c.copy"
+          type="button"
+          class="copy"
+          aria-label="Copiar correo"
+          title="Copiar correo"
+          @click="copyText(c.copy)"
+        >
+          <FontAwesomeIcon :icon="copyStatus === 'copied' ? faCheck : faCopy" aria-hidden="true" />
+        </button>
       </li>
     </ul>
+
+    <p class="copy-status" role="status">
+      <template v-if="copyStatus === 'copied'">Correo copiado</template>
+      <template v-else-if="copyStatus === 'failed'">No se pudo copiar el correo</template>
+    </p>
 
     <p v-if="available" class="availability">
       <span class="dot" aria-hidden="true" />
@@ -83,7 +118,7 @@ const channels: Channel[] = [
   gap: 0.8rem;
   width: 100%;
   min-height: 0;
-  padding: 0.5rem 15%;
+  padding: 0.5rem max(1.5rem, calc((100% - 34rem) / 2));
   text-align: center;
   overflow-x: hidden;
   overflow-y: auto;
@@ -133,6 +168,36 @@ const channels: Channel[] = [
   list-style: none;
 }
 
+.channels li {
+  position: relative;
+}
+
+.copy {
+  position: absolute;
+  top: 0.4rem;
+  right: 0.4rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.copy:hover,
+.copy:focus-visible {
+  background: var(--blue-1);
+  color: var(--blue-5);
+}
+
+.copy-status {
+  min-height: 1.5em;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
 .channel {
   display: flex;
   flex-direction: column;
@@ -167,12 +232,6 @@ const channels: Channel[] = [
 @media (prefers-reduced-motion: reduce) {
   .channel {
     transition: none;
-  }
-}
-
-@media (max-width: 480px) {
-  .view {
-    padding: 0.5rem 1.5rem;
   }
 }
 </style>

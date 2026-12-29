@@ -1,5 +1,7 @@
 <script setup lang="ts">
-import { onMounted, onBeforeUnmount, ref } from 'vue'
+import { onMounted, onBeforeUnmount, ref, watch } from 'vue'
+
+import { usePortfolioNav } from '@/composables/usePortfolioNav'
 
 interface Star {
   x: number
@@ -11,12 +13,18 @@ interface Star {
 
 const DENSITY = 0.00012 // estrellas por px²
 
+const BOOST = 14 // impulso inicial al viajar, en px por frame
+const BOOST_DECAY = 0.93
+
+const { activeViewId, travel } = usePortfolioNav()
+
 const canvas = ref<HTMLCanvasElement | null>(null)
 let ctx: CanvasRenderingContext2D | null = null
 let stars: Star[] = []
 let frame = 0
 let w = 0
 let h = 0
+let boost = 0
 
 const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -54,9 +62,11 @@ function draw(t: number) {
 
   for (const s of stars) {
     if (!reduceMotion) {
-      s.x -= s.speed
+      // Las estrellas grandes se desplazan más: da sensación de profundidad
+      s.x += boost * s.r - s.speed
       s.y += s.speed * 0.3
       if (s.x < -2) s.x = w + 2
+      else if (s.x > w + 2) s.x = -2
       if (s.y > h + 2) s.y = -2
     }
     const alpha = 0.55 + 0.45 * Math.sin(t * 0.002 + s.phase)
@@ -65,12 +75,19 @@ function draw(t: number) {
     ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2)
     ctx.fill()
   }
+
+  boost *= BOOST_DECAY
 }
 
 function loop(t: number) {
   draw(t)
   frame = requestAnimationFrame(loop)
 }
+
+// El fondo se mueve en sentido contrario al viaje
+watch(activeViewId, () => {
+  boost = -travel.value * BOOST
+})
 
 onMounted(() => {
   resize()

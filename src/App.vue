@@ -14,8 +14,7 @@ const { setView } = usePortfolioNav()
   <StarfieldComponent />
   <header>
     <div class="logo">
-      <img src="@/assets/pics/logo-light.webp" alt="Jolman Gonzalez" />
-      <!-- <span class="brand-name">Jolman Gonzalez</span> -->
+      <span class="logo-mark" role="img" aria-label="Jolman Gonzalez" />
     </div>
     <div class="btns">
       <button type="button" aria-label="Inicio" @click="setView('home')">
@@ -51,18 +50,12 @@ header .logo {
   align-items: center;
 }
 
-header .logo img {
+/* La imagen solo aporta la silueta; el color sale de la paleta */
+header .logo .logo-mark {
   height: var(--header-height);
-}
-
-header .logo .brand-name {
-  height: var(--header-height);
-  display: flex;
-  flex-direction: row;
-  justify-content: start;
-  align-items: center;
-  font-family: var(--ff-brand);
-  font-size: 2.5rem;
+  aspect-ratio: 1123 / 794;
+  background: var(--blue-4);
+  mask: url('@/assets/pics/logo-light.webp') center / contain no-repeat;
 }
 
 header .btns {
@@ -98,6 +91,7 @@ header .btns button svg {
 }
 
 main {
+  overflow: clip;
   height: calc(100vh - var(--header-height));
   width: 100%;
   display: flex;

@@ -1,125 +1,75 @@
 <script setup lang="ts">
-import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from 'vue'
+import { nextTick, ref, watch } from 'vue'
+
+import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
+import {
+  faEnvelope,
+  faFolderOpen,
+  faHouse,
+  faLayerGroup,
+  faUser,
+} from '@fortawesome/free-solid-svg-icons'
 
 import { usePortfolioNav } from '@/composables/usePortfolioNav'
-import type { Direction } from '@/types/views.type'
+import type { View } from '@/types/views.type'
 
-const { currentView, navigationItems, setView } = usePortfolioNav()
+const { activeViewId, currentView, currentSection, menu, travel, setView } = usePortfolioNav()
 
-// Filas de izquierda a derecha cuando los cometas dejan de rodear el nodo
-const TOP: Direction[] = ['TL', 'T', 'TR', 'R']
-const BOTTOM: Direction[] = ['L', 'BL', 'B', 'BR']
-
-const pick = (dirs: Direction[]) =>
-  dirs.flatMap((dir) => navigationItems.value.filter((item) => item.dir === dir))
-
-const topItems = computed(() => pick(TOP))
-const bottomItems = computed(() => pick(BOTTOM))
-
-const stageRef = ref<HTMLElement | null>(null)
-const nodeRef = ref<HTMLElement | null>(null)
-let observer: ResizeObserver | null = null
-
-function fitTails() {
-  const stage = stageRef.value
-  const node = nodeRef.value
-  if (!stage || !node) return
-
-  const n = node.getBoundingClientRect()
-  const ix = n.width * 0.15
-  const iy = n.height * 0.15
-  const poly: [number, number][] = [
-    [n.left + ix, n.top],
-    [n.right - ix, n.top],
-    [n.right, n.top + iy],
-    [n.right, n.bottom - iy],
-    [n.right - ix, n.bottom],
-    [n.left + ix, n.bottom],
-    [n.left, n.bottom - iy],
-    [n.left, n.top + iy],
-  ]
-
-  stage.querySelectorAll<HTMLElement>('.connector').forEach((btn) => {
-    // El ángulo viene del CSS (--angle); la cola sale por el lado opuesto
-    const deg = parseFloat(getComputedStyle(btn).getPropertyValue('--angle'))
-    if (Number.isNaN(deg)) return
-    const rad = (deg * Math.PI) / 180
-    const dx = -Math.cos(rad)
-    const dy = -Math.sin(rad)
-
-    const r = btn.getBoundingClientRect()
-    const px = r.left + r.width / 2
-    const py = r.top + r.height / 2
-
-    let hit = Infinity
-    for (let i = 0; i < poly.length; i++) {
-      const [ax, ay] = poly[i]!
-      const [bx, by] = poly[(i + 1) % poly.length]!
-      const ex = bx - ax
-      const ey = by - ay
-      const denom = dx * ey - dy * ex
-      if (Math.abs(denom) < 1e-9) continue
-      const t = ((ax - px) * ey - (ay - py) * ex) / denom
-      const u = ((ax - px) * dy - (ay - py) * dx) / denom
-      if (t > 0 && u >= 0 && u <= 1 && t < hit) hit = t
-    }
-
-    if (Number.isFinite(hit)) {
-      btn.style.setProperty('--tail-length', `${Math.max(hit + 24, 80).toFixed(1)}px`)
-    }
-  })
+const icons: Partial<Record<View, IconDefinition>> = {
+  home: faHouse,
+  about: faUser,
+  projects: faFolderOpen,
+  skills: faLayerGroup,
+  contact: faEnvelope,
 }
 
-watch(navigationItems, () => nextTick(fitTails))
+const frameRef = ref<HTMLElement | null>(null)
 
-onMounted(() => {
-  observer = new ResizeObserver(fitTails)
-  if (stageRef.value) observer.observe(stageRef.value)
-  document.fonts.ready.then(fitTails)
+// Lleva el foco al título nuevo: el teclado sigue desde ahí y el lector de pantalla lo anuncia
+watch(activeViewId, async (id) => {
+  document.title =
+    id === 'home' ? 'Jolman Gonzalez' : `${currentView.value.title} · Jolman Gonzalez`
+  await nextTick()
+  const heading = frameRef.value?.querySelector<HTMLElement>(`[data-view="${id}"] h1`)
+  heading?.setAttribute('tabindex', '-1')
+  heading?.focus({ preventScroll: true })
 })
 
-onBeforeUnmount(() => observer?.disconnect())
+// El panel que sale deja de ser alcanzable mientras dura la animación
+function disableLeaving(el: Element) {
+  el.setAttribute('inert', '')
+}
 </script>
+
 <template>
-  <div ref="stageRef" class="stage">
-    <nav class="connectors" aria-label="Navegación superior">
+  <div class="stage">
+    <div ref="frameRef" class="frame" :style="{ '--dx': travel }">
+      <Transition name="travel" @before-leave="disableLeaving">
+        <section :key="currentView.id" class="node" :data-view="currentView.id">
+          <div class="node__aura" aria-hidden="true">
+            <div class="node__core" />
+          </div>
+          <div class="node__body">
+            <slot :current-view="currentView.id" />
+          </div>
+        </section>
+      </Transition>
+    </div>
+
+    <nav class="menu" aria-label="Secciones">
       <button
-        v-for="item in topItems"
+        v-for="item in menu"
         :key="item.view"
         type="button"
-        class="connector"
-        :data-dir="item.dir"
+        class="menu__item"
+        :aria-current="
+          item.view === currentView.id ? 'page' : item.view === currentSection ? 'true' : undefined
+        "
         @click="setView(item.view)"
       >
-        <span class="connector__comet">
-          <span class="connector__tail" aria-hidden="true" />
-          <span class="connector__head">{{ item.title }}</span>
-        </span>
-      </button>
-    </nav>
-
-    <section ref="nodeRef" class="node" :data-view="currentView.id">
-      <div class="node__aura" aria-hidden="true">
-        <div class="node__core" />
-      </div>
-      <div class="node__body">
-        <slot :current-view="currentView.id" />
-      </div>
-    </section>
-
-    <nav class="connectors" aria-label="Navegación inferior">
-      <button
-        v-for="item in bottomItems"
-        :key="item.view"
-        type="button"
-        class="connector"
-        :data-dir="item.dir"
-        @click="setView(item.view)"
-      >
-        <span class="connector__comet">
-          <span class="connector__tail" aria-hidden="true" />
-          <span class="connector__head">{{ item.title }}</span>
-        </span>
+        <FontAwesomeIcon v-if="icons[item.view]" :icon="icons[item.view]!" aria-hidden="true" />
+        <span>{{ item.title }}</span>
       </button>
     </nav>
   </div>
@@ -129,14 +79,44 @@ onBeforeUnmount(() => observer?.disconnect())
 .stage {
   position: relative;
   max-width: 900px;
-  width: calc(100% - 250px);
+  width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: center;
   flex-direction: column;
-  padding: 1rem;
+  gap: 1.5rem;
+  padding: 1.5rem 1rem 1rem;
   z-index: 999;
+}
+
+/* Hueco fijo del panel: durante el viaje conviven aquí el que sale y el que entra */
+.frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+}
+
+/* El panel nuevo entra por el lado de su sección en la barra y el anterior sale por el opuesto */
+.travel-enter-active,
+.travel-leave-active {
+  transition:
+    transform 0.5s cubic-bezier(0.22, 0.8, 0.3, 1),
+    opacity 0.4s ease;
+}
+
+.travel-leave-active {
+  pointer-events: none;
+}
+
+.travel-enter-from {
+  opacity: 0;
+  transform: translateX(calc(var(--dx) * 70%)) scale(0.85);
+}
+
+.travel-leave-to {
+  opacity: 0;
+  transform: translateX(calc(var(--dx) * -70%)) scale(0.85);
 }
 
 .node {
@@ -151,14 +131,17 @@ onBeforeUnmount(() => observer?.disconnect())
     0 calc(100% - var(--cut)),
     0 var(--cut)
   );
-  position: relative;
+  position: absolute;
+  inset: 0;
   isolation: isolate;
-  width: 100%;
-  height: calc(100% - 200px);
   display: flex;
   justify-content: center;
   align-items: center;
   color: var(--blue-1);
+}
+
+.node :deep(h1[tabindex='-1']) {
+  outline: none;
 }
 
 /* Halo: el filter va en la capa exterior para seguir la silueta ya recortada */
@@ -172,7 +155,6 @@ onBeforeUnmount(() => observer?.disconnect())
 }
 
 /* Borde luminoso */
-/* Borde luminoso (antes #fff → #d9c2ff) */
 .node__core {
   position: absolute;
   inset: 0;
@@ -181,7 +163,7 @@ onBeforeUnmount(() => observer?.disconnect())
   border: none;
 }
 
-/* Relleno (antes arrancaba en #fff) */
+/* Relleno claro hasta el borde para que el texto conserve contraste */
 .node__core::after {
   content: '';
   position: absolute;
@@ -190,16 +172,16 @@ onBeforeUnmount(() => observer?.disconnect())
   background: radial-gradient(
     ellipse at 50% 50%,
     var(--blue-5) 0%,
-    var(--blue-4) 45%,
-    var(--blue-3) 80%,
-    var(--blue-2) 100%
+    var(--blue-4) 75%,
+    var(--blue-3) 100%
   );
-  box-shadow: inset 0 0 24px var(--blue-1);
+  box-shadow: inset 0 0 24px var(--blue-3);
 }
 
 .node .node__body {
   display: flex;
   flex-direction: column;
+  width: 100%;
   max-height: calc(100% - 1rem);
 }
 
@@ -214,296 +196,77 @@ onBeforeUnmount(() => observer?.disconnect())
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .node__aura {
-    animation: none;
-  }
+/* Barra fija: mismas secciones y mismo orden en todas las vistas */
+.menu {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  gap: 0.6rem;
 }
 
-.connector {
-  position: absolute;
-  z-index: 1;
-  isolation: isolate;
-  pointer-events: auto;
-  width: 132px;
-  height: 48px;
-  padding: 0;
-  border: none;
-  background: none;
-  cursor: pointer;
-}
-
-/* Cabeza = fondo del item, con el texto dentro */
-.connector__head {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
+.menu__item {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 0 14px;
+  gap: 0.5rem;
+  height: 48px;
+  padding: 0 1rem;
+  border: 1px solid var(--blue-3);
   border-radius: 999px;
+  background: color-mix(in srgb, var(--blue-2) 80%, transparent);
+  color: var(--blue-5);
+  font-family: inherit;
+  font-size: 0.95rem;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.menu__item:hover {
+  transform: translateY(-2px);
+  border-color: var(--blue-4);
+}
+
+.menu__item:focus-visible {
+  outline: 3px solid var(--blue-5);
+  outline-offset: 3px;
+}
+
+/* La sección actual conserva el brillo de los cometas */
+.menu__item[aria-current] {
+  border-color: var(--blue-5);
+  background: radial-gradient(ellipse at 50% 50%, var(--blue-5) 0%, var(--blue-4) 100%);
   color: var(--blue-1);
-  font-size: 14px;
-  font-weight: 600;
-  line-height: 1.15;
-  text-align: center;
-  background: radial-gradient(
-    ellipse at var(--front, 50% 50%),
-    var(--blue-5) 0%,
-    var(--blue-4) 35%,
-    var(--blue-3) 75%,
-    var(--blue-4) 100%
-  );
+  font-weight: 700;
   box-shadow:
-    0 0 14px 5px var(--blue-3),
-    0 0 38px 14px var(--blue-1),
-    inset 0 0 10px var(--blue-5);
-  animation: head-pulse 3s ease-in-out infinite;
-  transition: scale 0.2s;
+    0 0 14px 4px var(--blue-3),
+    0 0 38px 10px var(--blue-1);
 }
 
-/* Cola: nace en el centro de la cabeza y sale por el lado opuesto a --angle */
-.connector__tail {
-  position: absolute;
-  z-index: 0;
-  left: 50%;
-  top: calc(50% - 22px);
-  width: var(--tail-length, 120px);
-  height: 44px;
-  transform-origin: 0 50%;
-  transform: rotate(calc(var(--angle, 0deg) + 180deg));
-  filter: blur(2.5px);
-  pointer-events: none;
-  animation: tail-flicker 3s ease-in-out infinite;
-}
-
-.connector__tail::before,
-.connector__tail::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-
-/* Cuerpo difuso: fino en la cabeza, ancho y desvanecido al final */
-.connector__tail::before {
-  clip-path: polygon(0 42%, 100% 0, 100% 100%, 0 58%);
-  background: linear-gradient(
-    90deg,
-    var(--blue-5),
-    var(--blue-4) 30%,
-    var(--blue-3) 65%,
-    var(--blue-2)
-  );
-}
-
-/* Haz brillante central */
-.connector__tail::after {
-  clip-path: polygon(0 47%, 100% 38%, 100% 62%, 0 53%);
-  background: linear-gradient(90deg, var(--blue-5), var(--blue-3) 75%);
-}
-
-.connector:hover .connector__head,
-.connector:focus-visible .connector__head {
-  scale: 1.06;
-}
-
-@keyframes head-pulse {
-  0%,
-  100% {
-    filter: brightness(1);
-  }
-
-  50% {
-    filter: brightness(1.12);
-  }
-}
-
-@keyframes tail-flicker {
-  0%,
-  100% {
-    opacity: 0.75;
-  }
-
-  50% {
-    opacity: 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .connector__head,
-  .connector__tail {
-    animation: none;
-  }
-}
-
-.connector[data-dir='T'] {
-  bottom: calc(100% - 5rem);
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.connector[data-dir='B'] {
-  top: calc(100% - 5rem);
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.connector[data-dir='L'] {
-  right: calc(100% + 2.5rem);
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.connector[data-dir='R'] {
-  left: calc(100% + 2.5rem);
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.connector[data-dir='TL'] {
-  bottom: calc(100% - 5rem);
-  right: calc(100% + 2.5rem);
-}
-
-.connector[data-dir='TR'] {
-  bottom: calc(100% - 5rem);
-  left: calc(100% + 2.5rem);
-}
-
-.connector[data-dir='BL'] {
-  top: calc(100% - 5rem);
-  right: calc(100% + 2.5rem);
-}
-
-.connector[data-dir='BR'] {
-  top: calc(100% - 5rem);
-  left: calc(100% + 2.5rem);
-}
-
-.connector[data-dir='R'] {
-  --angle: 0deg;
-  --label-x: 71px;
-  --label-y: 0px;
-  --tail-length: 132px;
-}
-
-.connector[data-dir='BR'] {
-  --angle: 45deg;
-  --label-x: 58px;
-  --label-y: 26px;
-  --tail-length: 215px;
-}
-
-.connector[data-dir='B'] {
-  --angle: 90deg;
-  --label-x: 0px;
-  --label-y: 34px;
-  --tail-length: 75px;
-}
-
-.connector[data-dir='BL'] {
-  --angle: 135deg;
-  --label-x: -58px;
-  --label-y: 26px;
-  --tail-length: 215px;
-}
-
-.connector[data-dir='L'] {
-  --angle: 180deg;
-  --label-x: -71px;
-  --label-y: 0px;
-  --tail-length: 132px;
-}
-
-.connector[data-dir='TL'] {
-  --angle: 225deg;
-  --label-x: -58px;
-  --label-y: -26px;
-  --tail-length: 215px;
-}
-
-.connector[data-dir='T'] {
-  --angle: 270deg;
-  --label-x: 0px;
-  --label-y: -34px;
-  --tail-length: 75px;
-}
-
-.connector[data-dir='TR'] {
-  --angle: 315deg;
-  --label-x: 58px;
-  --label-y: -26px;
-  --tail-length: 215px;
-}
-
-.connector__tail::before {
-  clip-path: polygon(0 0, 100% 42%, 100% 58%, 0 100%);
-  background: linear-gradient(
-    270deg,
-    var(--blue-5),
-    var(--blue-4) 30%,
-    var(--blue-3) 65%,
-    var(--blue-2)
-  );
-}
-
-/* Break 1: cometas sin cola, repartidos en una fila sobre el nodo y otra debajo */
-@media (max-width: 1272px) {
-  .stage {
-    width: 100%;
-    gap: 1.5rem;
-  }
-
-  .node {
-    flex: 1;
-    height: auto;
-    min-height: 0;
-  }
-
-  .connectors {
-    flex-shrink: 0;
-    width: 100%;
-    min-height: 48px;
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-evenly;
-    gap: 1rem;
-  }
-
-  .connectors .connector {
-    position: relative;
-    inset: auto;
-    transform: none;
-  }
-
-  .connector__tail {
-    display: none;
-  }
-}
-
-/* Cometas compactos: hasta cuatro caben en una sola fila */
-@media (max-width: 640px) {
+/* Icono sobre el texto para que todas las secciones quepan en una fila */
+@media (max-width: 840px) {
   .stage {
     gap: 1rem;
+    padding: 1rem 1rem 0.75rem;
   }
 
-  .connectors {
-    min-height: 40px;
-    flex-wrap: nowrap;
-    gap: 0.4rem;
+  .menu {
+    gap: 0.25rem;
   }
 
-  .connectors .connector {
-    flex: 1 1 0;
-    min-width: 0;
-    max-width: 110px;
-    height: 40px;
-  }
-
-  .connector__head {
-    padding: 0 4px;
-    font-size: 11px;
+  .menu__item {
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 0.2rem;
+    height: 52px;
+    padding: 0 0.15rem;
+    border-radius: 1rem;
+    font-size: 0.8rem;
   }
 }
 
@@ -511,6 +274,22 @@ onBeforeUnmount(() => observer?.disconnect())
 @media (max-width: 480px) {
   .node {
     --cut: 1.5rem;
+  }
+
+  .menu__item {
+    font-size: clamp(11px, 3.2vw, 13px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node__aura {
+    animation: none;
+  }
+
+  .travel-enter-active,
+  .travel-leave-active,
+  .menu__item {
+    transition: none;
   }
 }
 </style>

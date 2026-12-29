@@ -1,71 +1,12 @@
 {
   "pages": [
-    {
-      "id": "home",
-      "title": "Inicio",
-      "nav": [
-        { "view": "about", "dir": "R" },
-        { "view": "contact", "dir": "B" },
-        { "view": "projects", "dir": "T" },
-        { "view": "stack", "dir": "TL" },
-        { "view": "architecture", "dir": "L" }
-      ],
-      "contents": []
-    },
-    {
-      "id": "about",
-      "title": "Sobre mí",
-      "nav": [
-        { "view": "home", "dir": "L" },
-        { "view": "contact", "dir": "BL" },
-        { "view": "projects", "dir": "TL" }
-      ],
-      "contents": []
-    },
-    {
-      "id": "contact",
-      "title": "Contacto",
-      "nav": [
-        { "view": "home", "dir": "T" },
-        { "view": "about", "dir": "TR" },
-        { "view": "architecture", "dir": "TL" }
-      ],
-      "contents": []
-    },
-    {
-      "id": "projects",
-      "title": "Proyectos",
-      "nav": [
-        { "view": "home", "dir": "B" },
-        { "view": "about", "dir": "BR" },
-        { "view": "stack", "dir": "L" },
-        { "view": "architecture", "dir": "BL" }
-      ],
-      "contents": []
-    },
-    {
-      "id": "stack",
-      "title": "Stack Tecnológico",
-      "nav": [
-        { "view": "home", "dir": "BR" },
-        { "view": "projects", "dir": "R" },
-        { "view": "architecture", "dir": "B" }
-      ],
-      "contents": []
-    },
-    {
-      "id": "architecture",
-      "title": "Arquitectura de software",
-      "nav": [
-        { "view": "home", "dir": "R" },
-        { "view": "contact", "dir": "BR" },
-        { "view": "projects", "dir": "TR" },
-        { "view": "stack", "dir": "T" }
-      ],
-      "contents": []
-    },
-    { "id": "atrios", "title": "Atrios PMS", "nav": [{ "view": "projects", "dir": "BL" }] },
-    { "id": "loanmanager", "title": "LoanManager", "nav": [{ "view": "projects", "dir": "BL" }] },
-    { "id": "persofin", "title": "Persofin", "nav": [{ "view": "projects", "dir": "BL" }] }
+    { "id": "home", "title": "Inicio", "menu": true },
+    { "id": "about", "title": "Sobre mí", "menu": true },
+    { "id": "projects", "title": "Proyectos", "menu": true },
+    { "id": "skills", "title": "Habilidades", "menu": true },
+    { "id": "contact", "title": "Contacto", "menu": true },
+    { "id": "atrios", "title": "Atrio PMS", "parent": "projects" },
+    { "id": "loanmanager", "title": "LoanManager", "parent": "projects" },
+    { "id": "persofin", "title": "Persofin", "parent": "projects" }
   ]
 }

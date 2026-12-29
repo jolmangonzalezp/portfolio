@@ -82,12 +82,10 @@ li {
 }
 
 p {
-  text-align: justify;
+  text-align: left;
 }
 
-/* En columnas estrechas justificar deja huecos entre palabras */
-@media (max-width: 480px) {
-  p {
-    text-align: left;
-  }
+/* Lo activa v-scroll-fade: avisa de que hay más contenido al desplazarse */
+[data-more] {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 3rem), transparent);
 }

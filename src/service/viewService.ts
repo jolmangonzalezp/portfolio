@@ -1,15 +1,27 @@
 import { viewRepository } from '@/data/viewRepository'
 import { toPortfolioView } from '@/mapper/viewMapper'
-import type { PortfolioView, ResolvedNavItem, View } from '@/types/views.type'
+import type { MenuItem, PortfolioView, Travel, View } from '@/types/views.type'
+
+// Un proyecto queda justo a la derecha de su sección
+const orderOf = (id: View): number => {
+  const { parent } = viewRepository.getById(id)
+  const index = viewRepository.getAll().findIndex((p) => p.id === (parent ?? id))
+  return parent ? index + 0.5 : index
+}
 
 export const portfolioService = {
-  getView: (id: View): PortfolioView =>
-    toPortfolioView(viewRepository.getById(id)),
+  getView: (id: View): PortfolioView => toPortfolioView(viewRepository.getById(id)),
 
-  getNavigation: (id: View): ResolvedNavItem[] =>
-    viewRepository.getById(id).nav.map(({ view, dir }) => ({
-      view,
-      dir,
-      title: viewRepository.getById(view).title
-    }))
+  /** Secciones de la barra, siempre las mismas y en el orden del JSON */
+  getMenu: (): MenuItem[] =>
+    viewRepository
+      .getAll()
+      .filter((p) => p.menu)
+      .map(({ id, title }) => ({ view: id, title })),
+
+  /** Sección de la barra a la que pertenece una vista (un proyecto pertenece a Proyectos) */
+  getSection: (id: View): View => viewRepository.getById(id).parent ?? id,
+
+  /** Dirección del viaje según el orden de la barra */
+  getTravel: (from: View, to: View): Travel => Math.sign(orderOf(to) - orderOf(from)) as Travel,
 }

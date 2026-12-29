@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import ProjectDetail from '@/components/project_detail_component.vue'
+import { persofinCase } from '@/data/architectureCases'
 import type { ProjectImage, StackItem } from '@/types/project.type'
 import Persofin from '@/assets/pics/logos/persofin.png'
 import { Postgresql, Ratatui, Sqlite } from '@thesvg/vue'
@@ -32,5 +33,6 @@ const stack: StackItem[] = [
     :images="images"
     :description="description"
     :stack="stack"
+    :arch-case="persofinCase"
   />
 </template>

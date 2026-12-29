@@ -1,6 +1,9 @@
 <script setup lang="ts">
+import { vScrollFade } from '@/directives/scrollFade'
 import ImageCarousel from '@/components/carrousel_component.vue'
-import type { ProjectImage, StackItem } from '@/types/project.type'
+import ArchitectureCase from '@/components/architecture_case_component.vue'
+import type { ArchCase } from '@/types/architecture.type'
+import type { ProjectImage, ProjectLink, StackItem } from '@/types/project.type'
 
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 
@@ -10,6 +13,9 @@ defineProps<{
   images: ProjectImage[]
   description: string[]
   stack: StackItem[]
+  zoomable?: boolean
+  links?: ProjectLink[]
+  archCase?: ArchCase
 }>()
 </script>
 
@@ -20,13 +26,15 @@ defineProps<{
       <span v-if="status" class="status">{{ status }}</span>
     </header>
 
-    <div class="content">
-      <ImageCarousel :images="images" class="carrousel" />
+    <div v-scroll-fade class="content">
+      <ImageCarousel :images="images" :zoomable="zoomable" class="carrousel" />
 
       <section class="block">
         <h2>Descripción</h2>
         <p v-for="(p, i) in description" :key="i">{{ p }}</p>
       </section>
+
+      <ArchitectureCase v-if="archCase" :arch-case="archCase" class="block" />
 
       <section class="block">
         <h2>Stack</h2>
@@ -38,6 +46,18 @@ defineProps<{
           </li>
         </ul>
       </section>
+
+      <div v-if="links?.length" class="links">
+        <a
+          v-for="l in links"
+          :key="l.href"
+          :href="l.href"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          {{ l.label }}
+        </a>
+      </div>
     </div>
   </div>
 </template>
@@ -132,5 +152,32 @@ p {
 .stack .stack-item img {
   height: 2rem;
   width: auto;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin: 1.5rem 0 1rem;
+}
+
+.links a {
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--blue-1);
+  border-radius: 999px;
+  background: var(--blue-1);
+  color: var(--blue-5);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.links a:hover {
+  background: var(--blue-2);
+}
+
+.links a:focus-visible {
+  outline: 3px solid var(--blue-2);
+  outline-offset: 3px;
 }
 </style>

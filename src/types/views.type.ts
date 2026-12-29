@@ -1,24 +1,13 @@
 export type View =
-  | 'home'
-  | 'about'
-  | 'contact'
-  | 'projects'
-  | 'stack'
-  | 'architecture'
-  | 'atrios'
-  | 'loanmanager'
-  | 'persofin'
-export type Direction = 'T' | 'B' | 'R' | 'L' | 'TR' | 'BR' | 'BL' | 'TL'
+  'home' | 'about' | 'contact' | 'projects' | 'skills' | 'atrios' | 'loanmanager' | 'persofin'
 
-export interface NavDirection {
-  view: View
-  dir: Direction
-}
-export interface ResolvedNavItem {
+export interface MenuItem {
   view: View
   title: string
-  dir: Direction
 }
+
+/** Sentido horizontal del viaje: -1 izquierda, 1 derecha, 0 sin desplazamiento */
+export type Travel = -1 | 0 | 1
 
 // JSON crudo
 export interface RawLink {
@@ -39,7 +28,8 @@ export interface RawContent {
 export interface RawView {
   id: View
   title: string
-  nav: NavDirection[]
+  menu?: boolean
+  parent?: View
   contents?: RawContent[]
 }
 export interface RawData {
@@ -57,6 +47,5 @@ export interface Content {
 export interface PortfolioView {
   id: View
   title: string
-  nav: NavDirection[]
   contents: Content[]
 }

@@ -1,16 +1,22 @@
 import { computed, ref } from 'vue'
 import { portfolioService } from '@/service/viewService'
-import type { View } from '@/types/views.type'
+import type { Travel, View } from '@/types/views.type'
 
 const activeViewId = ref<View>('home')
+// Hacia dónde se viaja al cambiar de vista
+const travel = ref<Travel>(0)
+
+const menu = portfolioService.getMenu()
 
 export function usePortfolioNav() {
   const currentView = computed(() => portfolioService.getView(activeViewId.value))
-  const navigationItems = computed(() => portfolioService.getNavigation(activeViewId.value))
+  const currentSection = computed(() => portfolioService.getSection(activeViewId.value))
 
   function setView(view: View) {
+    if (view === activeViewId.value) return
+    travel.value = portfolioService.getTravel(activeViewId.value, view)
     activeViewId.value = view
   }
 
-  return { activeViewId, currentView, navigationItems, setView }
+  return { activeViewId, currentView, currentSection, menu, travel, setView }
 }

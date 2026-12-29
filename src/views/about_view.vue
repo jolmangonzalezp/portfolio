@@ -1,10 +1,11 @@
 <script setup lang="ts">
+import { vScrollFade } from '@/directives/scrollFade'
 defineOptions({ inheritAttrs: false })
 </script>
 
 <template>
-  <div class="view">
-    <h1>Acerca de mí</h1>
+  <div v-scroll-fade class="view">
+    <h1>Sobre mí</h1>
     <section class="lead">
       <p>Convierto ideas complejas en sistemas que funcionan y escalan.</p>
       <p>
@@ -24,7 +25,7 @@ defineOptions({ inheritAttrs: false })
     <section class="current">
       <h2>Ahora mismo</h2>
       <ul>
-        <li>Atrios PMS, un sistema de gestión de propiedades hoteleras multitenant</li>
+        <li>Atrio PMS, un sistema de gestión de propiedades hoteleras multitenant</li>
         <li>Persofin, una app de finanzas personales</li>
         <li>Aprendiendo Rust</li>
       </ul>

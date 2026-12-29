@@ -6,6 +6,11 @@ export interface ProjectImage {
   alt: string
 }
 
+export interface ProjectLink {
+  label: string
+  href: string
+}
+
 export interface StackItem {
   name: string
   icon?: Component

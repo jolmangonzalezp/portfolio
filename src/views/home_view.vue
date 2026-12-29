@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { vScrollFade } from '@/directives/scrollFade'
+import { usePortfolioNav } from '@/composables/usePortfolioNav'
 import type { Content } from '@/types/views.type'
 
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
@@ -10,10 +12,12 @@ import {
 } from '@fortawesome/free-brands-svg-icons'
 
 defineProps<{ contents: Content[] }>()
+
+const { setView } = usePortfolioNav()
 </script>
 
 <template>
-  <div class="view">
+  <div v-scroll-fade class="view">
     <section class="hero">
       <div class="title">
         <h1>Jolman González</h1>
@@ -29,16 +33,42 @@ defineProps<{ contents: Content[] }>()
       </p>
     </section>
     <section class="links">
-      <a href="https://wa.me/573053305366" aria-label="WhatsApp">
+      <div class="actions">
+        <button type="button" class="action primary" @click="setView('projects')">
+          Ver proyectos
+        </button>
+        <button type="button" class="action" @click="setView('contact')">Contacto</button>
+      </div>
+      <a
+        href="https://wa.me/573053305366"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="WhatsApp"
+      >
         <FontAwesomeIcon :icon="faWhatsapp" />
       </a>
-      <a href="https://github.com/jolmangonzalezp" aria-label="GitHub">
+      <a
+        href="https://github.com/jolmangonzalezp"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="GitHub"
+      >
         <FontAwesomeIcon :icon="faGithub" />
       </a>
-      <a href="https://t.me/jolmangonzalez" aria-label="Telegram">
+      <a
+        href="https://t.me/jolmangonzalez"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Telegram"
+      >
         <FontAwesomeIcon :icon="faTelegramPlane" />
       </a>
-      <a href="https://www.linkedin.com/in/jolman-gonzalez/" aria-label="LinkedIn">
+      <a
+        href="https://www.linkedin.com/in/jolman-gonzalez/"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="LinkedIn"
+      >
         <FontAwesomeIcon :icon="faLinkedin" />
       </a>
     </section>
@@ -111,6 +141,43 @@ defineProps<{ contents: Content[] }>()
   display: flex;
   justify-content: center;
   align-items: center;
+  flex-wrap: wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 0.8rem;
+  margin: 0.5rem 1.5rem 0.5rem 0;
+}
+
+.action {
+  padding: 0.6rem 1.4rem;
+  border: 2px solid var(--blue-1);
+  border-radius: 999px;
+  background: none;
+  color: var(--blue-1);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.2s ease,
+    color 0.2s ease;
+}
+
+.action.primary,
+.action:hover {
+  background: var(--blue-1);
+  color: var(--blue-5);
+}
+
+.action.primary:hover {
+  background: var(--blue-2);
+}
+
+.action:focus-visible {
+  outline: 3px solid var(--blue-2);
+  outline-offset: 3px;
 }
 
 .links a {
@@ -139,6 +206,20 @@ defineProps<{ contents: Content[] }>()
 }
 
 @media (max-width: 480px) {
+  /* Los botones van antes del resumen para que se vean sin desplazarse */
+  .view {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .view > * {
+    flex-shrink: 0;
+  }
+
+  .summary {
+    order: 1;
+  }
+
   .hero {
     flex-direction: column-reverse;
     gap: 1.5rem;
@@ -151,6 +232,10 @@ defineProps<{ contents: Content[] }>()
 
   .hero .title h3 {
     font-size: 1.2rem;
+  }
+
+  .actions {
+    margin-right: 0;
   }
 
   .summary {

@@ -6,9 +6,8 @@ import { usePortfolioNav } from '@/composables/usePortfolioNav'
 import StageComponent from '@/components/stage_component.vue'
 import HomeView from '@/views/home_view.vue'
 import AboutView from '@/views/about_view.vue'
-import StackView from '@/views/stack_view.vue'
 import ContactView from '@/views/contact_view.vue'
-import ArchitectureView from '@/views/architecture_view.vue'
+import SkillsView from '@/views/skills_view.vue'
 import ProjectsView from '@/views/project_view.vue'
 import AtriosView from '@/views/atrios_view.vue'
 import LoanManagerView from '@/views/loanmanager_view.vue'
@@ -19,8 +18,7 @@ const components: Record<View, Component> = {
   about: AboutView,
   contact: ContactView,
   projects: ProjectsView,
-  stack: StackView,
-  architecture: ArchitectureView,
+  skills: SkillsView,
   atrios: AtriosView,
   loanmanager: LoanManagerView,
   persofin: PersofinView,
