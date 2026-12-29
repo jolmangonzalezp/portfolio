@@ -38,6 +38,20 @@
   font-display: swap;
 }
 
+/* Fuente provisional con el ancho y la altura de Iosevka: evita que el texto
+   salte de línea y mueva el contenido cuando termina de cargar la definitiva */
+@font-face {
+  font-family: 'Iosevka Fallback';
+  src:
+    local('Courier New'), local('Liberation Mono'), local('Droid Sans Mono'), local('Menlo'),
+    local('Menlo-Regular'), local('DejaVu Sans Mono');
+  font-weight: 400 700;
+  size-adjust: 83.33%;
+  ascent-override: 116%;
+  descent-override: 34%;
+  line-gap-override: 0%;
+}
+
 :root {
   --blue-1: #071b33;
   --blue-2: #123b5d;
@@ -47,7 +61,7 @@
 
   --header-height: 3.75rem;
 
-  --ff-body: 'Iosevka', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --ff-body: 'Iosevka', 'Iosevka Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
   --ff-brand: 'Ampera', sans-serif;
 }
 

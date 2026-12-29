@@ -25,7 +25,7 @@ const { t } = useLocale()
         <h1>Jolman González</h1>
         <p class="role">Full Stack Developer</p>
       </div>
-      <img src="@/assets/pics/me.webp" alt="Jolman Gonzalez" />
+      <img src="@/assets/pics/me.webp" alt="Jolman Gonzalez" width="400" height="400" />
     </section>
     <section class="summary">
       <p>
@@ -126,6 +126,7 @@ const { t } = useLocale()
 
 .hero img {
   width: clamp(7rem, 22vmin, 11rem);
+  height: auto;
   border-radius: 50%;
   box-shadow: 0 0 1rem 1rem var(--blue-3);
   flex-shrink: 0;
