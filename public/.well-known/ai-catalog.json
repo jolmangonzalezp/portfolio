@@ -1,0 +1,58 @@
+{
+  "specVersion": "0.9",
+  "entries": [
+    {
+      "@context": "https://agenticresourcediscovery.org/context/v1",
+      "identifier": "urn:air:portfolio.jolmangonzalez5.workers.dev:profile",
+      "displayName": "Jolman González – Full Stack Developer",
+      "type": "application/ld+json",
+      "description": "Professional profile of Jolman González, full stack developer focused on backend and architecture: skills, projects and public links.",
+      "tags": ["portfolio", "full-stack", "backend", "software-architecture"],
+      "representativeQueries": [
+        "who is Jolman González",
+        "find a full stack developer focused on backend and Clean Architecture",
+        "developer with Java, Spring, Laravel and Vue projects",
+        "desarrollador full stack enfocado en DDD y arquitectura"
+      ],
+      "data": {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Jolman González",
+        "jobTitle": "Full Stack Developer",
+        "url": "https://portfolio.jolmangonzalez5.workers.dev/",
+        "sameAs": [
+          "https://github.com/jolmangonzalezp",
+          "https://www.linkedin.com/in/jolman-gonzalez/"
+        ],
+        "knowsAbout": [
+          "Clean Architecture",
+          "Domain-Driven Design",
+          "Java",
+          "Spring",
+          "Laravel",
+          "Vue",
+          "TypeScript"
+        ],
+        "subjectOf": [
+          {
+            "@type": "CreativeWork",
+            "name": "LoanManager",
+            "description": "Loan management system, built with Laravel, MariaDB and Vue."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Atrio PMS",
+            "creativeWorkStatus": "In development",
+            "description": "Multi-tenant hotel management system, with Java, Spring and PostgreSQL."
+          },
+          {
+            "@type": "CreativeWork",
+            "name": "Persofin",
+            "creativeWorkStatus": "In design",
+            "description": "Local-first personal finance with double-entry accounting, in Rust."
+          }
+        ]
+      }
+    }
+  ]
+}
