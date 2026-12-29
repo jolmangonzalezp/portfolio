@@ -1,5 +1,6 @@
 import { viewRepository } from '@/data/viewRepository'
 import { toPortfolioView } from '@/mapper/viewMapper'
+import type { Locale } from '@/composables/useLocale'
 import type { MenuItem, PortfolioView, Travel, View } from '@/types/views.type'
 
 // Un proyecto queda justo a la derecha de su sección
@@ -10,14 +11,15 @@ const orderOf = (id: View): number => {
 }
 
 export const portfolioService = {
-  getView: (id: View): PortfolioView => toPortfolioView(viewRepository.getById(id)),
+  getView: (id: View, locale: Locale): PortfolioView =>
+    toPortfolioView(viewRepository.getById(id), locale),
 
   /** Secciones de la barra, siempre las mismas y en el orden del JSON */
-  getMenu: (): MenuItem[] =>
+  getMenu: (locale: Locale): MenuItem[] =>
     viewRepository
       .getAll()
       .filter((p) => p.menu)
-      .map(({ id, title }) => ({ view: id, title })),
+      .map(({ id, title }) => ({ view: id, title: title[locale] })),
 
   /** Sección de la barra a la que pertenece una vista (un proyecto pertenece a Proyectos) */
   getSection: (id: View): View => viewRepository.getById(id).parent ?? id,

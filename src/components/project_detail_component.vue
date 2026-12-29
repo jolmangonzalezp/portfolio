@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { useLocale } from '@/composables/useLocale'
 import { vScrollFade } from '@/directives/scrollFade'
 import ImageCarousel from '@/components/carrousel_component.vue'
 import ArchitectureCase from '@/components/architecture_case_component.vue'
@@ -6,6 +7,8 @@ import type { ArchCase } from '@/types/architecture.type'
 import type { ProjectImage, ProjectLink, StackItem } from '@/types/project.type'
 
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
+
+const { t } = useLocale()
 
 defineProps<{
   name: string
@@ -30,7 +33,7 @@ defineProps<{
       <ImageCarousel :images="images" :zoomable="zoomable" class="carrousel" />
 
       <section class="block">
-        <h2>Descripción</h2>
+        <h2>{{ t('Descripción', 'Description') }}</h2>
         <p v-for="(p, i) in description" :key="i">{{ p }}</p>
       </section>
 
@@ -39,10 +42,10 @@ defineProps<{
       <section class="block">
         <h2>Stack</h2>
         <ul class="stack">
-          <li v-for="t in stack" :key="t.name" class="stack-item">
-            <component :is="t.icon" v-if="t.icon" />
-            <FontAwesomeIcon v-else-if="t.fa" :icon="t.fa" :style="{ color: t.color }" />
-            <img v-else :src="t.src" :alt="t.name" />
+          <li v-for="s in stack" :key="s.name" class="stack-item">
+            <component :is="s.icon" v-if="s.icon" />
+            <FontAwesomeIcon v-else-if="s.fa" :icon="s.fa" :style="{ color: s.color }" />
+            <img v-else :src="s.src" :alt="s.name" />
           </li>
         </ul>
       </section>

@@ -1,24 +1,41 @@
 <script setup lang="ts">
 import { RouterView } from 'vue-router'
 
+import { useLocale, type Locale } from '@/composables/useLocale'
 import { usePortfolioNav } from '@/composables/usePortfolioNav'
 import StarfieldComponent from './components/starfield_component.vue'
 
-import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
-import { faHome } from '@fortawesome/free-regular-svg-icons'
-
 const { setView } = usePortfolioNav()
+const { locale, setLocale, t } = useLocale()
+
+const languages: { id: Locale; name: string }[] = [
+  { id: 'es', name: 'Español' },
+  { id: 'en', name: 'English' },
+]
 </script>
 
 <template>
   <StarfieldComponent />
   <header>
-    <div class="logo">
-      <span class="logo-mark" role="img" aria-label="Jolman Gonzalez" />
-    </div>
-    <div class="btns">
-      <button type="button" aria-label="Inicio" @click="setView('home')">
-        <FontAwesomeIcon :icon="faHome" />
+    <button
+      type="button"
+      class="logo"
+      :aria-label="t('Jolman Gonzalez, ir al inicio', 'Jolman Gonzalez, go to home')"
+      @click="setView('home')"
+    >
+      <span class="logo-mark" aria-hidden="true" />
+    </button>
+    <div class="languages" role="group" :aria-label="t('Idioma', 'Language')">
+      <button
+        v-for="l in languages"
+        :key="l.id"
+        type="button"
+        :lang="l.id"
+        :aria-label="`${l.id.toUpperCase()}, ${l.name}`"
+        :aria-pressed="l.id === locale"
+        @click="setLocale(l.id)"
+      >
+        {{ l.id.toUpperCase() }}
       </button>
     </div>
   </header>
@@ -42,8 +59,11 @@ header {
 }
 
 header .logo {
-  width: 400px;
   height: var(--header-height);
+  padding: 0;
+  background: none;
+  border: none;
+  cursor: pointer;
   display: flex;
   flex-direction: row;
   justify-content: flex-start;
@@ -58,41 +78,45 @@ header .logo .logo-mark {
   mask: url('@/assets/pics/logo-light.webp') center / contain no-repeat;
 }
 
-header .btns {
-  height: var(--header-height);
-  height: 60px;
+header .languages {
   display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  align-items: center;
+  margin-right: 1rem;
+  border: 1px solid var(--blue-4);
+  border-radius: 999px;
+  overflow: hidden;
 }
 
-header .btns button {
-  width: var(--header-height);
-  height: var(--header-height);
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  align-items: center;
-  padding: 10px;
-  cursor: pointer;
+header .languages button {
+  min-width: 44px;
+  min-height: 40px;
+  font: inherit;
+  font-size: 0.9rem;
+  color: var(--blue-4);
   background: none;
   border: none;
+  cursor: pointer;
 }
 
-header .btns button svg {
-  width: 100%;
-  height: 90%;
-  display: flex;
-  flex-direction: row;
-  justify-content: flex-end;
-  align-items: center;
-  color: var(--blue-4);
+header .languages button[aria-pressed='true'] {
+  font-weight: 700;
+  color: var(--blue-1);
+  background: var(--blue-4);
+}
+
+header button:focus-visible {
+  outline: 2px solid var(--blue-4);
+  outline-offset: -4px;
+}
+
+header .languages button[aria-pressed='true']:focus-visible {
+  outline-color: currentColor;
 }
 
 main {
   overflow: clip;
   height: calc(100vh - var(--header-height));
+  /* Alto visible real: en móviles 100vh incluye lo que tapa la barra del navegador */
+  height: calc(100dvh - var(--header-height));
   width: 100%;
   display: flex;
   justify-content: center;

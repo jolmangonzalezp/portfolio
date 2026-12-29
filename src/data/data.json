@@ -1,12 +1,16 @@
 {
   "pages": [
-    { "id": "home", "title": "Inicio", "menu": true },
-    { "id": "about", "title": "Sobre mí", "menu": true },
-    { "id": "projects", "title": "Proyectos", "menu": true },
-    { "id": "skills", "title": "Habilidades", "menu": true },
-    { "id": "contact", "title": "Contacto", "menu": true },
-    { "id": "atrios", "title": "Atrio PMS", "parent": "projects" },
-    { "id": "loanmanager", "title": "LoanManager", "parent": "projects" },
-    { "id": "persofin", "title": "Persofin", "parent": "projects" }
+    { "id": "home", "title": { "es": "Inicio", "en": "Home" }, "menu": true },
+    { "id": "about", "title": { "es": "Sobre mí", "en": "About" }, "menu": true },
+    { "id": "projects", "title": { "es": "Proyectos", "en": "Projects" }, "menu": true },
+    { "id": "skills", "title": { "es": "Habilidades", "en": "Skills" }, "menu": true },
+    { "id": "contact", "title": { "es": "Contacto", "en": "Contact" }, "menu": true },
+    { "id": "atrios", "title": { "es": "Atrio PMS", "en": "Atrio PMS" }, "parent": "projects" },
+    {
+      "id": "loanmanager",
+      "title": { "es": "LoanManager", "en": "LoanManager" },
+      "parent": "projects"
+    },
+    { "id": "persofin", "title": { "es": "Persofin", "en": "Persofin" }, "parent": "projects" }
   ]
 }

@@ -1,3 +1,5 @@
+import type { Localized } from '@/composables/useLocale'
+
 export type View =
   'home' | 'about' | 'contact' | 'projects' | 'skills' | 'atrios' | 'loanmanager' | 'persofin'
 
@@ -27,7 +29,7 @@ export interface RawContent {
 }
 export interface RawView {
   id: View
-  title: string
+  title: Localized
   menu?: boolean
   parent?: View
   contents?: RawContent[]

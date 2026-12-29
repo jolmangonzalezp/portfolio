@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, type Component } from 'vue'
+import { computed, ref, type Component } from 'vue'
 import {
   ArchLinux,
   Gradle,
@@ -18,12 +18,15 @@ import {
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import { faGolang, faRust, type IconDefinition } from '@fortawesome/free-brands-svg-icons'
 
+import { useLocale } from '@/composables/useLocale'
 import { usePortfolioNav } from '@/composables/usePortfolioNav'
 import { vScrollFade } from '@/directives/scrollFade'
 import type { ArchItem } from '@/types/architecture.type'
 import type { View } from '@/types/views.type'
 
 defineOptions({ inheritAttrs: false })
+
+const { t } = useLocale()
 
 type TabId = 'architecture' | 'stack'
 
@@ -32,82 +35,121 @@ interface SkillGroup {
   skills: ArchItem[]
 }
 
-const skillGroups: SkillGroup[] = [
+const skillGroups = computed<SkillGroup[]>(() => [
   {
-    title: 'Modelado del dominio',
+    title: t('Modelado del dominio', 'Domain modeling'),
     skills: [
       {
-        title: 'DDD y contextos delimitados',
-        text: 'Cada concepto tiene un único dueño: 14 contextos en Atrio y 5 en Persofin.',
+        title: t('DDD y contextos delimitados', 'DDD and bounded contexts'),
+        text: t(
+          'Cada concepto tiene un único dueño: 14 contextos en Atrio y 5 en Persofin.',
+          'Every concept has a single owner: 14 contexts in Atrio and 5 in Persofin.',
+        ),
       },
       {
-        title: 'Agregados e invariantes',
-        text: 'Reglas que el propio agregado protege: máquinas de estado con transiciones guardadas y asientos contables inmutables.',
+        title: t('Agregados e invariantes', 'Aggregates and invariants'),
+        text: t(
+          'Reglas que el propio agregado protege: máquinas de estado con transiciones guardadas y asientos contables inmutables.',
+          'Rules the aggregate itself protects: state machines with guarded transitions and immutable journal entries.',
+        ),
       },
       {
-        title: 'Mapa de contextos',
-        text: 'Relaciones tipadas entre contextos (cliente-proveedor, núcleo compartido, asociación) en lugar de flechas genéricas.',
+        title: t('Mapa de contextos', 'Context mapping'),
+        text: t(
+          'Relaciones tipadas entre contextos (cliente-proveedor, núcleo compartido, asociación) en lugar de flechas genéricas.',
+          'Typed relationships between contexts (customer-supplier, shared kernel, partnership) instead of generic arrows.',
+        ),
       },
     ],
   },
   {
-    title: 'Arquitectura',
+    title: t('Arquitectura', 'Architecture'),
     skills: [
       {
-        title: 'Monolito modular y Clean Architecture',
-        text: 'Dominio independiente del framework y módulos que se pueden extraer a servicios si la escala lo pide.',
+        title: t(
+          'Monolito modular y Clean Architecture',
+          'Modular monolith and Clean Architecture',
+        ),
+        text: t(
+          'Dominio independiente del framework y módulos que se pueden extraer a servicios si la escala lo pide.',
+          'A framework-independent domain and modules that can be extracted into services if scale demands it.',
+        ),
       },
       {
-        title: 'Puertos y adaptadores',
-        text: 'Las reglas que cruzan contextos se consultan por un puerto, sin que un agregado acceda a los datos de otro.',
+        title: t('Puertos y adaptadores', 'Ports and adapters'),
+        text: t(
+          'Las reglas que cruzan contextos se consultan por un puerto, sin que un agregado acceda a los datos de otro.',
+          'Rules that cross contexts are queried through a port, so no aggregate accesses the data of another.',
+        ),
       },
       {
-        title: 'Eventos y modelos de lectura',
-        text: 'Eventos de dominio para reaccionar entre contextos y proyecciones de lectura separadas de la escritura.',
+        title: t('Eventos y modelos de lectura', 'Events and read models'),
+        text: t(
+          'Eventos de dominio para reaccionar entre contextos y proyecciones de lectura separadas de la escritura.',
+          'Domain events to react across contexts, and read projections kept separate from writes.',
+        ),
       },
     ],
   },
   {
-    title: 'Datos y consistencia',
+    title: t('Datos y consistencia', 'Data and consistency'),
     skills: [
       {
-        title: 'Multitenencia',
-        text: 'Un schema de PostgreSQL por tenant, con el tenant resuelto fuera del dominio.',
+        title: t('Multitenencia', 'Multi-tenancy'),
+        text: t(
+          'Un schema de PostgreSQL por tenant, con el tenant resuelto fuera del dominio.',
+          'One PostgreSQL schema per tenant, with the tenant resolved outside the domain.',
+        ),
       },
       {
-        title: 'Trade-offs de consistencia',
-        text: 'Eventual por defecto, y transacción atómica donde perder dinero en silencio no es aceptable.',
+        title: t('Trade-offs de consistencia', 'Consistency trade-offs'),
+        text: t(
+          'Eventual por defecto, y transacción atómica donde perder dinero en silencio no es aceptable.',
+          'Eventual by default, and an atomic transaction where silently losing money is not acceptable.',
+        ),
       },
       {
-        title: 'Local-first y sincronización',
-        text: 'Motor sin conexión sobre SQLite y sincronización con relojes lógicos híbridos (en diseño).',
+        title: t('Local-first y sincronización', 'Local-first and sync'),
+        text: t(
+          'Motor sin conexión sobre SQLite y sincronización con relojes lógicos híbridos (en diseño).',
+          'An offline engine on SQLite and syncing with hybrid logical clocks (in design).',
+        ),
       },
       {
-        title: 'Precisión en dinero',
-        text: 'Montos en enteros, decimales exactos o punto fijo, nunca en flotantes.',
+        title: t('Precisión en dinero', 'Money precision'),
+        text: t(
+          'Montos en enteros, decimales exactos o punto fijo, nunca en flotantes.',
+          'Amounts as integers, exact decimals or fixed point, never floating point.',
+        ),
       },
     ],
   },
   {
-    title: 'Práctica de ingeniería',
+    title: t('Práctica de ingeniería', 'Engineering practice'),
     skills: [
       {
-        title: 'Decisiones documentadas',
-        text: 'Registro de decisiones de arquitectura: 46 ADR en Atrio, cada una con su razón.',
+        title: t('Decisiones documentadas', 'Documented decisions'),
+        text: t(
+          'Registro de decisiones de arquitectura: 46 ADR en Atrio, cada una con su razón.',
+          'Architecture decision records: 46 ADRs in Atrio, each with its rationale.',
+        ),
       },
       {
-        title: 'Seguridad y trazabilidad',
-        text: 'Roles y permisos, bloqueo por intentos fallidos, auditoría de solo escritura y cifrado de extremo a extremo (en diseño).',
+        title: t('Seguridad y trazabilidad', 'Security and traceability'),
+        text: t(
+          'Roles y permisos, bloqueo por intentos fallidos, auditoría de solo escritura y cifrado de extremo a extremo (en diseño).',
+          'Roles and permissions, lockout after failed attempts, append-only auditing and end-to-end encryption (in design).',
+        ),
       },
     ],
   },
-]
+])
 
-const cases: { view: View; label: string }[] = [
-  { view: 'atrios', label: 'Ver caso Atrio PMS' },
-  { view: 'persofin', label: 'Ver caso Persofin' },
-  { view: 'loanmanager', label: 'Ver caso LoanManager' },
-]
+const cases = computed<{ view: View; label: string }[]>(() => [
+  { view: 'atrios', label: t('Ver caso Atrio PMS', 'View Atrio PMS case') },
+  { view: 'persofin', label: t('Ver caso Persofin', 'View Persofin case') },
+  { view: 'loanmanager', label: t('Ver caso LoanManager', 'View LoanManager case') },
+])
 
 interface Tech {
   name: string
@@ -121,7 +163,7 @@ interface StackGroup {
   items: Tech[]
 }
 
-const stackGroups: StackGroup[] = [
+const stackGroups = computed<StackGroup[]>(() => [
   {
     title: 'Frontend',
     items: [
@@ -139,7 +181,7 @@ const stackGroups: StackGroup[] = [
     ],
   },
   {
-    title: 'Datos',
+    title: t('Datos', 'Data'),
     items: [
       { name: 'PostgreSQL', src: Postgresql },
       { name: 'MariaDB', src: Mariadb },
@@ -147,7 +189,7 @@ const stackGroups: StackGroup[] = [
     ],
   },
   {
-    title: 'Herramientas',
+    title: t('Herramientas', 'Tools'),
     items: [
       { name: 'Gradle', src: Gradle },
       { name: 'Linux', src: Linux },
@@ -155,18 +197,18 @@ const stackGroups: StackGroup[] = [
     ],
   },
   {
-    title: 'En aprendizaje',
+    title: t('En aprendizaje', 'Learning'),
     items: [
       { name: 'Rust', fa: faRust, color: '#d34516' },
       { name: 'Golang', fa: faGolang, color: '#00add8' },
     ],
   },
-]
+])
 
-const tabs: { id: TabId; label: string }[] = [
-  { id: 'architecture', label: 'Arquitectura' },
+const tabs = computed<{ id: TabId; label: string }[]>(() => [
+  { id: 'architecture', label: t('Arquitectura', 'Architecture') },
   { id: 'stack', label: 'Stack' },
-]
+])
 
 const activeTab = ref<TabId>('architecture')
 
@@ -175,25 +217,32 @@ const { setView } = usePortfolioNav()
 
 <template>
   <div class="view">
-    <h1>Habilidades</h1>
+    <h1>{{ t('Habilidades', 'Skills') }}</h1>
 
-    <div class="tabs" role="group" aria-label="Tipo de habilidad">
+    <div class="tabs" role="group" :aria-label="t('Tipo de habilidad', 'Skill type')">
       <button
-        v-for="t in tabs"
-        :key="t.id"
+        v-for="tab in tabs"
+        :key="tab.id"
         type="button"
         class="tab"
-        :class="{ active: t.id === activeTab }"
-        :aria-pressed="t.id === activeTab"
-        @click="activeTab = t.id"
+        :class="{ active: tab.id === activeTab }"
+        :aria-pressed="tab.id === activeTab"
+        @click="activeTab = tab.id"
       >
-        {{ t.label }}
+        {{ tab.label }}
       </button>
     </div>
 
     <div :key="activeTab" v-scroll-fade class="content">
       <div v-if="activeTab === 'architecture'" class="architecture">
-        <p class="summary">Las decisiones de diseño que sé tomar, y en qué proyecto las apliqué.</p>
+        <p class="summary">
+          {{
+            t(
+              'Las decisiones de diseño que sé tomar, y en qué proyecto las apliqué.',
+              'The design decisions I know how to make, and the project where I applied each one.',
+            )
+          }}
+        </p>
 
         <section v-for="g in skillGroups" :key="g.title" class="block">
           <h2>{{ g.title }}</h2>

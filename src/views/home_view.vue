@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { vScrollFade } from '@/directives/scrollFade'
+import { useLocale } from '@/composables/useLocale'
 import { usePortfolioNav } from '@/composables/usePortfolioNav'
 import type { Content } from '@/types/views.type'
 
@@ -14,6 +15,7 @@ import {
 defineProps<{ contents: Content[] }>()
 
 const { setView } = usePortfolioNav()
+const { t } = useLocale()
 </script>
 
 <template>
@@ -27,17 +29,22 @@ const { setView } = usePortfolioNav()
     </section>
     <section class="summary">
       <p>
-        Convierto ideas complejas en sistemas que funcionan y escalan. Soy desarrollador full stack
-        con foco en backend y arquitectura: diseño sistemas con Clean Architecture y DDD, los
-        construyo con Java y Spring o Laravel, y los llevo hasta la interfaz con Vue y TypeScript.
+        {{
+          t(
+            'Convierto ideas complejas en sistemas que funcionan y escalan. Soy desarrollador full stack con foco en backend y arquitectura: diseño sistemas con Clean Architecture y DDD, los construyo con Java y Spring o Laravel, y los llevo hasta la interfaz con Vue y TypeScript.',
+            'I turn complex ideas into systems that work and scale. I am a full stack developer focused on backend and architecture: I design systems with Clean Architecture and DDD, build them with Java and Spring or Laravel, and take them all the way to the interface with Vue and TypeScript.',
+          )
+        }}
       </p>
     </section>
     <section class="links">
       <div class="actions">
         <button type="button" class="action primary" @click="setView('projects')">
-          Ver proyectos
+          {{ t('Ver proyectos', 'View projects') }}
         </button>
-        <button type="button" class="action" @click="setView('contact')">Contacto</button>
+        <button type="button" class="action" @click="setView('contact')">
+          {{ t('Contacto', 'Contact') }}
+        </button>
       </div>
       <a
         href="https://wa.me/573053305366"

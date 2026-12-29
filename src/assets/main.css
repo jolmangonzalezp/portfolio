@@ -59,6 +59,13 @@
   box-sizing: border-box;
 }
 
+/* La página no se desplaza: el scroll ocurre dentro del panel */
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+}
+
 body {
   background: var(--blue-1);
   color: var(--blue-5);

@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { useLocale } from '@/composables/useLocale'
 import type { ArchCase } from '@/types/architecture.type'
 
 defineProps<{ archCase: ArchCase }>()
+
+const { t } = useLocale()
 </script>
 
 <template>
   <section>
-    <h2>Arquitectura</h2>
+    <h2>{{ t('Arquitectura', 'Architecture') }}</h2>
     <p>{{ archCase.summary }}</p>
 
     <h3>{{ archCase.flowTitle }}</h3>
@@ -25,7 +28,7 @@ defineProps<{ archCase: ArchCase }>()
       <li v-for="ctx in archCase.contexts" :key="ctx">{{ ctx }}</li>
     </ul>
 
-    <h3>Decisiones clave</h3>
+    <h3>{{ t('Decisiones clave', 'Key decisions') }}</h3>
     <ul class="decisions">
       <li v-for="d in archCase.decisions" :key="d.title">
         <h4>{{ d.title }}</h4>

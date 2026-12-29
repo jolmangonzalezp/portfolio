@@ -1,33 +1,69 @@
 <script setup lang="ts">
+import { useLocale } from '@/composables/useLocale'
 import { vScrollFade } from '@/directives/scrollFade'
 defineOptions({ inheritAttrs: false })
+
+const { t } = useLocale()
 </script>
 
 <template>
   <div v-scroll-fade class="view">
-    <h1>Sobre mí</h1>
+    <h1>{{ t('Sobre mí', 'About me') }}</h1>
     <section class="lead">
-      <p>Convierto ideas complejas en sistemas que funcionan y escalan.</p>
       <p>
-        Soy desarrollador full stack con foco en backend y arquitectura. Diseño sistemas con Clean
-        Architecture y DDD, los construyo con Java y Spring o Laravel, y los llevo hasta la interfaz
-        con Vue y TypeScript.
+        {{
+          t(
+            'Convierto ideas complejas en sistemas que funcionan y escalan.',
+            'I turn complex ideas into systems that work and scale.',
+          )
+        }}
+      </p>
+      <p>
+        {{
+          t(
+            'Soy desarrollador full stack con foco en backend y arquitectura. Diseño sistemas con Clean Architecture y DDD, los construyo con Java y Spring o Laravel, y los llevo hasta la interfaz con Vue y TypeScript.',
+            'I am a full stack developer focused on backend and architecture. I design systems with Clean Architecture and DDD, build them with Java and Spring or Laravel, and take them all the way to the interface with Vue and TypeScript.',
+          )
+        }}
       </p>
     </section>
     <section class="how-work">
-      <h2>Cómo trabajo</h2>
+      <h2>{{ t('Cómo trabajo', 'How I work') }}</h2>
       <ul>
-        <li>Comparo alternativas y dejo las decisiones documentadas</li>
-        <li>Avanzo por etapas en lugar de construir todo de una vez</li>
-        <li>Diseño primero, código después</li>
+        <li>
+          {{
+            t(
+              'Comparo alternativas y dejo las decisiones documentadas',
+              'I compare alternatives and document the decisions',
+            )
+          }}
+        </li>
+        <li>
+          {{
+            t(
+              'Avanzo por etapas en lugar de construir todo de una vez',
+              'I work in stages instead of building everything at once',
+            )
+          }}
+        </li>
+        <li>{{ t('Diseño primero, código después', 'Design first, code second') }}</li>
       </ul>
     </section>
     <section class="current">
-      <h2>Ahora mismo</h2>
+      <h2>{{ t('Ahora mismo', 'Right now') }}</h2>
       <ul>
-        <li>Atrio PMS, un sistema de gestión de propiedades hoteleras multitenant</li>
-        <li>Persofin, una app de finanzas personales</li>
-        <li>Aprendiendo Rust</li>
+        <li>
+          {{
+            t(
+              'Atrio PMS, un sistema de gestión de propiedades hoteleras multitenant',
+              'Atrio PMS, a multi-tenant hotel property management system',
+            )
+          }}
+        </li>
+        <li>
+          {{ t('Persofin, una app de finanzas personales', 'Persofin, a personal finance app') }}
+        </li>
+        <li>{{ t('Aprendiendo Rust', 'Learning Rust') }}</li>
       </ul>
     </section>
   </div>

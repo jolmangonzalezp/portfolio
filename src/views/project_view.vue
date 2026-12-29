@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { computed } from 'vue'
+import { useLocale } from '@/composables/useLocale'
 import { vScrollFade } from '@/directives/scrollFade'
 import { usePortfolioNav } from '@/composables/usePortfolioNav'
 import type { View } from '@/types/views.type'
@@ -6,6 +8,8 @@ import type { View } from '@/types/views.type'
 import LoanManager from '@/assets/pics/logos/loanmanager.webp'
 import AtriosPMS from '@/assets/pics/logos/atrio-pms.webp'
 import Persofin from '@/assets/pics/logos/persofin.png'
+
+const { t } = useLocale()
 
 interface ProjectImage {
   src: string
@@ -19,34 +23,40 @@ interface Project {
   status?: string
   summary: string
 }
-const projects: Project[] = [
+const projects = computed<Project[]>(() => [
   {
     view: 'loanmanager',
     name: 'LoanManager',
     logo: { src: LoanManager, alt: 'LoanManager' },
-    summary: 'Sistema de gestión de préstamos.',
+    summary: t('Sistema de gestión de préstamos.', 'Loan management system.'),
   },
   {
     view: 'atrios',
     name: 'Atrio PMS',
     logo: { src: AtriosPMS, alt: 'Atrio PMS' },
-    status: 'En desarrollo',
-    summary: 'Sistema hotelero multitenant, con un espacio de datos aislado por hotel.',
+    status: t('En desarrollo', 'In development'),
+    summary: t(
+      'Sistema hotelero multitenant, con un espacio de datos aislado por hotel.',
+      'Multi-tenant hotel system, with an isolated data space for each hotel.',
+    ),
   },
   {
     view: 'persofin',
     name: 'Persofin',
     logo: { src: Persofin, alt: 'Persofin' },
-    status: 'En diseño',
-    summary: 'Finanzas personales con contabilidad para quienes no son contadores.',
+    status: t('En diseño', 'In design'),
+    summary: t(
+      'Finanzas personales con contabilidad para quienes no son contadores.',
+      'Personal finance with real accounting, for people who are not accountants.',
+    ),
   },
-]
+])
 
 const { setView } = usePortfolioNav()
 </script>
 
 <template>
-  <h1>Proyectos</h1>
+  <h1>{{ t('Proyectos', 'Projects') }}</h1>
   <section v-scroll-fade class="projects">
     <div
       v-for="p in projects"

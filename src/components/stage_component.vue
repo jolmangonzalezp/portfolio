@@ -11,9 +11,11 @@ import {
   faUser,
 } from '@fortawesome/free-solid-svg-icons'
 
+import { useLocale } from '@/composables/useLocale'
 import { usePortfolioNav } from '@/composables/usePortfolioNav'
 import type { View } from '@/types/views.type'
 
+const { t } = useLocale()
 const { activeViewId, currentView, currentSection, menu, travel, setView } = usePortfolioNav()
 
 const icons: Partial<Record<View, IconDefinition>> = {
@@ -26,10 +28,12 @@ const icons: Partial<Record<View, IconDefinition>> = {
 
 const frameRef = ref<HTMLElement | null>(null)
 
+watch(currentView, ({ id, title }) => {
+  document.title = id === 'home' ? 'Jolman Gonzalez' : `${title} · Jolman Gonzalez`
+})
+
 // Lleva el foco al título nuevo: el teclado sigue desde ahí y el lector de pantalla lo anuncia
 watch(activeViewId, async (id) => {
-  document.title =
-    id === 'home' ? 'Jolman Gonzalez' : `${currentView.value.title} · Jolman Gonzalez`
   await nextTick()
   const heading = frameRef.value?.querySelector<HTMLElement>(`[data-view="${id}"] h1`)
   heading?.setAttribute('tabindex', '-1')
@@ -57,7 +61,7 @@ function disableLeaving(el: Element) {
       </Transition>
     </div>
 
-    <nav class="menu" aria-label="Secciones">
+    <nav class="menu" :aria-label="t('Secciones', 'Sections')">
       <button
         v-for="item in menu"
         :key="item.view"

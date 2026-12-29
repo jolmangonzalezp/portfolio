@@ -1,12 +1,15 @@
 <script setup lang="ts">
 import { vScrollFade } from '@/directives/scrollFade'
-import { onBeforeUnmount, ref } from 'vue'
+import { computed, onBeforeUnmount, ref } from 'vue'
+import { useLocale } from '@/composables/useLocale'
 import { FontAwesomeIcon } from '@fortawesome/vue-fontawesome'
 import type { IconDefinition } from '@fortawesome/fontawesome-svg-core'
 import { faGithub, faLinkedinIn, faWhatsapp } from '@fortawesome/free-brands-svg-icons'
 import { faCheck, faCopy, faEnvelope } from '@fortawesome/free-solid-svg-icons'
 
 defineOptions({ inheritAttrs: false })
+
+const { t } = useLocale()
 
 interface Channel {
   name: string
@@ -19,9 +22,9 @@ interface Channel {
 
 const available = true
 
-const channels: Channel[] = [
+const channels = computed<Channel[]>(() => [
   {
-    name: 'Correo',
+    name: t('Correo', 'Email'),
     detail: 'jolmangonzalez5@gmail.com',
     href: 'mailto:jolmangonzalez5@gmail.com',
     icon: faEnvelope,
@@ -44,12 +47,12 @@ const channels: Channel[] = [
   },
   {
     name: 'WhatsApp',
-    detail: 'Escríbeme por chat',
+    detail: t('Escríbeme por chat', 'Message me'),
     href: 'https://wa.me/573053305366',
     icon: faWhatsapp,
     external: true,
   },
-]
+])
 
 const copyStatus = ref<'idle' | 'copied' | 'failed'>('idle')
 let copyTimer: ReturnType<typeof setTimeout> | undefined
@@ -70,8 +73,15 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
 
 <template>
   <div v-scroll-fade class="view">
-    <h1>Contacto</h1>
-    <p class="lead">¿Tienes un proyecto o una oportunidad? Escríbeme.</p>
+    <h1>{{ t('Contacto', 'Contact') }}</h1>
+    <p class="lead">
+      {{
+        t(
+          '¿Tienes un proyecto o una oportunidad? Escríbeme.',
+          'Do you have a project or an opportunity? Get in touch.',
+        )
+      }}
+    </p>
 
     <ul class="channels">
       <li v-for="c in channels" :key="c.name">
@@ -89,8 +99,8 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
           v-if="c.copy"
           type="button"
           class="copy"
-          aria-label="Copiar correo"
-          title="Copiar correo"
+          :aria-label="t('Copiar correo', 'Copy email')"
+          :title="t('Copiar correo', 'Copy email')"
           @click="copyText(c.copy)"
         >
           <FontAwesomeIcon :icon="copyStatus === 'copied' ? faCheck : faCopy" aria-hidden="true" />
@@ -99,13 +109,20 @@ onBeforeUnmount(() => clearTimeout(copyTimer))
     </ul>
 
     <p class="copy-status" role="status">
-      <template v-if="copyStatus === 'copied'">Correo copiado</template>
-      <template v-else-if="copyStatus === 'failed'">No se pudo copiar el correo</template>
+      <template v-if="copyStatus === 'copied'">{{ t('Correo copiado', 'Email copied') }}</template>
+      <template v-else-if="copyStatus === 'failed'">{{
+        t('No se pudo copiar el correo', 'The email could not be copied')
+      }}</template>
     </p>
 
     <p v-if="available" class="availability">
       <span class="dot" aria-hidden="true" />
-      Disponible para empleo y proyectos freelance
+      {{
+        t(
+          'Disponible para empleo y proyectos freelance',
+          'Available for employment and freelance projects',
+        )
+      }}
     </p>
   </div>
 </template>

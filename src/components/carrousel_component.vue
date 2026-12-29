@@ -1,8 +1,11 @@
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import { useLocale } from '@/composables/useLocale'
 import type { ProjectImage } from '@/types/project.type'
 
 const props = defineProps<{ images: ProjectImage[]; zoomable?: boolean }>()
+
+const { t } = useLocale()
 
 const index = ref(0)
 const current = computed(() => props.images[index.value])
@@ -52,8 +55,8 @@ function close() {
     v-if="images.length"
     class="carousel"
     role="region"
-    aria-roledescription="carrusel"
-    aria-label="Imágenes del proyecto"
+    :aria-roledescription="t('carrusel', 'carousel')"
+    :aria-label="t('Imágenes del proyecto', 'Project images')"
   >
     <div
       class="track"
@@ -69,7 +72,7 @@ function close() {
         class="slide"
         :class="{ zoomable }"
         :type="zoomable ? 'button' : undefined"
-        :aria-label="zoomable ? `Ampliar imagen: ${img.alt}` : undefined"
+        :aria-label="zoomable ? `${t('Ampliar imagen', 'Enlarge image')}: ${img.alt}` : undefined"
         :inert="i !== index"
         @click="zoomable && open()"
       >
@@ -78,8 +81,22 @@ function close() {
     </div>
 
     <template v-if="images.length > 1">
-      <button type="button" class="nav prev" aria-label="Imagen anterior" @click="prev">‹</button>
-      <button type="button" class="nav next" aria-label="Imagen siguiente" @click="next">›</button>
+      <button
+        type="button"
+        class="nav prev"
+        :aria-label="t('Imagen anterior', 'Previous image')"
+        @click="prev"
+      >
+        ‹
+      </button>
+      <button
+        type="button"
+        class="nav next"
+        :aria-label="t('Imagen siguiente', 'Next image')"
+        @click="next"
+      >
+        ›
+      </button>
 
       <div class="dots">
         <button
@@ -87,7 +104,7 @@ function close() {
           :key="img.src"
           type="button"
           :class="{ active: i === index }"
-          :aria-label="`Ir a la imagen ${i + 1}`"
+          :aria-label="`${t('Ir a la imagen', 'Go to image')} ${i + 1}`"
           :aria-current="i === index"
           @click="index = i"
         />
@@ -98,23 +115,35 @@ function close() {
       v-if="zoomable && current"
       ref="dialogRef"
       class="viewer"
-      aria-label="Imagen ampliada"
+      :aria-label="t('Imagen ampliada', 'Enlarged image')"
       @click.self="close"
       @keydown.left.prevent="prev"
       @keydown.right.prevent="next"
     >
       <div class="viewer__bar">
         <span>{{ current.alt }} ({{ index + 1 }}/{{ images.length }})</span>
-        <button type="button" class="viewer__btn" aria-label="Cerrar" @click="close">×</button>
+        <button type="button" class="viewer__btn" :aria-label="t('Cerrar', 'Close')" @click="close">
+          ×
+        </button>
       </div>
       <div class="viewer__image" @click.self="close">
         <img :key="current.src" :src="current.src" :alt="current.alt" />
       </div>
       <div v-if="images.length > 1" class="viewer__bar viewer__bar--nav">
-        <button type="button" class="viewer__btn" aria-label="Imagen anterior" @click="prev">
+        <button
+          type="button"
+          class="viewer__btn"
+          :aria-label="t('Imagen anterior', 'Previous image')"
+          @click="prev"
+        >
           ‹
         </button>
-        <button type="button" class="viewer__btn" aria-label="Imagen siguiente" @click="next">
+        <button
+          type="button"
+          class="viewer__btn"
+          :aria-label="t('Imagen siguiente', 'Next image')"
+          @click="next"
+        >
           ›
         </button>
       </div>

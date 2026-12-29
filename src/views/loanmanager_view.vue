@@ -1,5 +1,7 @@
 <script setup lang="ts">
+import { computed } from 'vue'
 import ProjectDetail from '@/components/project_detail_component.vue'
+import { useLocale } from '@/composables/useLocale'
 import { loanManagerCase } from '@/data/architectureCases'
 import type { ProjectImage, StackItem } from '@/types/project.type'
 
@@ -17,24 +19,35 @@ import { Laravel, Mariadb, Php, Vue } from '@thesvg/vue'
 
 defineOptions({ inheritAttrs: false })
 
-const images: ProjectImage[] = [
-  { src: LoanManagerDashboard, alt: 'Resumen de activos' },
-  { src: LoanManagerCustomers, alt: 'Clientes' },
-  { src: LoanManagerLoans, alt: 'Cartera de préstamos' },
-  { src: LoanManagerPayments, alt: 'Pagos' },
-  { src: LoanManagerReports, alt: 'Reporte general' },
-  { src: LoanManagerReportLoans, alt: 'Reporte de cartera' },
-  { src: LoanManagerReportROI, alt: 'Reporte de rentabilidad' },
-  { src: LoanManagerReportFlowCash, alt: 'Reporte de flujo de caja' },
-  { src: LoanManagerReportHistoricalPayment, alt: 'Historial de pagos' },
-  { src: LoanManagerUsers, alt: 'Usuarios' },
-]
+const { locale, t } = useLocale()
 
-const description = [
-  'LoanManager automatiza el ciclo de vida de una cartera de préstamos: al originar calcula el primer interés y la fecha del próximo pago, vigila los vencimientos para identificar las cuentas en mora y cierra un préstamo solo cuando el saldo es exactamente cero.',
-  'Cada pago se distribuye con una regla fija: primero cubre el interés y solo lo que sobra reduce el capital. Al bajar el capital, el interés del siguiente periodo se recalcula sobre el nuevo saldo.',
-  'Los montos se manejan y se guardan como enteros, sin decimales. El sistema está dividido en contextos delimitados (clientes, préstamos, pagos, rutas, reportes y usuarios) y agrupa a los clientes en rutas geográficas de cobro.',
-]
+const images = computed<ProjectImage[]>(() => [
+  { src: LoanManagerDashboard, alt: t('Resumen de activos', 'Asset summary') },
+  { src: LoanManagerCustomers, alt: t('Clientes', 'Customers') },
+  { src: LoanManagerLoans, alt: t('Cartera de préstamos', 'Loan portfolio') },
+  { src: LoanManagerPayments, alt: t('Pagos', 'Payments') },
+  { src: LoanManagerReports, alt: t('Reporte general', 'General report') },
+  { src: LoanManagerReportLoans, alt: t('Reporte de cartera', 'Portfolio report') },
+  { src: LoanManagerReportROI, alt: t('Reporte de rentabilidad', 'Profitability report') },
+  { src: LoanManagerReportFlowCash, alt: t('Reporte de flujo de caja', 'Cash flow report') },
+  { src: LoanManagerReportHistoricalPayment, alt: t('Historial de pagos', 'Payment history') },
+  { src: LoanManagerUsers, alt: t('Usuarios', 'Users') },
+])
+
+const description = computed<string[]>(() => [
+  t(
+    'LoanManager automatiza el ciclo de vida de una cartera de préstamos: al originar calcula el primer interés y la fecha del próximo pago, vigila los vencimientos para identificar las cuentas en mora y cierra un préstamo solo cuando el saldo es exactamente cero.',
+    'LoanManager automates the life cycle of a loan portfolio: at origination it calculates the first interest charge and the next payment date, it watches due dates to identify accounts in default, and it closes a loan only when the balance is exactly zero.',
+  ),
+  t(
+    'Cada pago se distribuye con una regla fija: primero cubre el interés y solo lo que sobra reduce el capital. Al bajar el capital, el interés del siguiente periodo se recalcula sobre el nuevo saldo.',
+    'Every payment is allocated by a fixed rule: it covers interest first, and only the remainder reduces the principal. As the principal goes down, the interest for the next period is recalculated on the new balance.',
+  ),
+  t(
+    'Los montos se manejan y se guardan como enteros, sin decimales. El sistema está dividido en contextos delimitados (clientes, préstamos, pagos, rutas, reportes y usuarios) y agrupa a los clientes en rutas geográficas de cobro.',
+    'Amounts are handled and stored as integers, with no decimals. The system is divided into bounded contexts (customers, loans, payments, routes, reports and users) and groups customers into geographic collection routes.',
+  ),
+])
 
 const stack: StackItem[] = [
   { name: 'php', icon: Php },
@@ -51,6 +64,6 @@ const stack: StackItem[] = [
     :images="images"
     :description="description"
     :stack="stack"
-    :arch-case="loanManagerCase"
+    :arch-case="loanManagerCase[locale]"
   />
 </template>
