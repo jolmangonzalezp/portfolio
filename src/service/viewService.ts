@@ -11,6 +11,8 @@ const orderOf = (id: View): number => {
 }
 
 export const portfolioService = {
+  isView: (id: unknown): id is View => viewRepository.getAll().some((p) => p.id === id),
+
   getView: (id: View, locale: Locale): PortfolioView =>
     toPortfolioView(viewRepository.getById(id), locale),
 

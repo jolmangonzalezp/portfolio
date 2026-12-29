@@ -16,7 +16,8 @@ import { usePortfolioNav } from '@/composables/usePortfolioNav'
 import type { View } from '@/types/views.type'
 
 const { t } = useLocale()
-const { activeViewId, currentView, currentSection, menu, travel, setView } = usePortfolioNav()
+const { activeViewId, alreadyAnimated, currentView, currentSection, menu, travel, setView } =
+  usePortfolioNav()
 
 const icons: Partial<Record<View, IconDefinition>> = {
   home: faHouse,
@@ -28,9 +29,13 @@ const icons: Partial<Record<View, IconDefinition>> = {
 
 const frameRef = ref<HTMLElement | null>(null)
 
-watch(currentView, ({ id, title }) => {
+function updateTitle() {
+  const { id, title } = currentView.value
   document.title = id === 'home' ? 'Jolman Gonzalez' : `${title} · Jolman Gonzalez`
-})
+}
+watch(currentView, updateTitle)
+// Al recargar se puede empezar en otra vista; en Inicio vale el título del HTML
+if (activeViewId.value !== 'home') updateTitle()
 
 // Lleva el foco al título nuevo: el teclado sigue desde ahí y el lector de pantalla lo anuncia
 watch(activeViewId, async (id) => {
@@ -49,7 +54,7 @@ function disableLeaving(el: Element) {
 <template>
   <div class="stage">
     <div ref="frameRef" class="frame" :style="{ '--dx': travel }">
-      <Transition name="travel" @before-leave="disableLeaving">
+      <Transition name="travel" :css="!alreadyAnimated" @before-leave="disableLeaving">
         <section :key="currentView.id" class="node" :data-view="currentView.id">
           <div class="node__aura" aria-hidden="true">
             <div class="node__core" />

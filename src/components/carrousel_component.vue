@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { useLocale } from '@/composables/useLocale'
 import type { ProjectImage } from '@/types/project.type'
 
@@ -44,10 +44,22 @@ function open() {
   // Un deslizamiento no debe abrir el visor
   if (swiped) return
   dialogRef.value?.showModal()
+  // El visor ocupa una entrada del historial para que "atrás" lo cierre sin salir del proyecto
+  history.pushState({ ...history.state, viewer: true }, '')
 }
 function close() {
   dialogRef.value?.close()
 }
+
+// Cerrado con la ×, el fondo o Escape: se retira su entrada del historial
+function onClosed() {
+  if (history.state?.viewer) history.back()
+}
+function onPopState(e: PopStateEvent) {
+  if (!e.state?.viewer) close()
+}
+onMounted(() => window.addEventListener('popstate', onPopState))
+onBeforeUnmount(() => window.removeEventListener('popstate', onPopState))
 </script>
 
 <template>
@@ -116,6 +128,7 @@ function close() {
       ref="dialogRef"
       class="viewer"
       :aria-label="t('Imagen ampliada', 'Enlarged image')"
+      @close="onClosed"
       @click.self="close"
       @keydown.left.prevent="prev"
       @keydown.right.prevent="next"
